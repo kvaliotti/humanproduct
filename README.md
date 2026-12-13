@@ -148,6 +148,8 @@ See [plg-growth/README.md](./plg-growth/README.md) for details.
 
 A conversion-rate-optimization reviewer for landing pages, pricing, signup, onboarding, paywalls, popups, and forms. One skill (`cro-engine`) returns the biggest leak and the top few fixes, each tied to a concrete element (quoted copy, a named field or step), why it hurts, and a test to run. No scores, no borrowed benchmarks.
 
+It starts from the page, any analytics it can reach, and the product's own audience and positioning, and it never fixes a page by adding copy, sections or AI-template styling. `cro-engine/evals/` holds five planted-leak cases for `claude plugin eval` (run with `--scaffold`).
+
 ### event-tracking
 
 Define what to track, name it, and review what you already track. Every event traces back to a question someone will act on, and existing naming conventions are detected and matched, not replaced.

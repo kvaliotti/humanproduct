@@ -53,7 +53,7 @@
       "name": "cro-engine",
       "source": "./cro-engine",
       "description": "A conversion-rate-optimization reviewer for landing pages, pricing, signup, onboarding, paywalls, popups, and forms. Returns the top few fixes, each tied to a concrete element and a test to run.",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "name": "design-system-master",
