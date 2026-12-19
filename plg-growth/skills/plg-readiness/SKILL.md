@@ -47,4 +47,4 @@ When the user wants evidence rather than judgment, or the drivers are unknown, r
 
 ## Next skills
 
-Fit confirmed → `acquisition-model-selector` (how users start) or `plg-revenue-analysis` (which lever to pull). Org blocks it → `plg-transformation`.
+Fit confirmed → `acquisition-model-selector` (how users start) or `plg-revenue-analysis` (which lever to pull).

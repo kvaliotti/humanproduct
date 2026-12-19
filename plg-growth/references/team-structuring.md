@@ -1,6 +1,6 @@
 # Growth team structure
 
-Used by `plg-revenue-analysis` and `plg-transformation`. Pick the levers first, then the structure. Never the reverse.
+Used by `plg-revenue-analysis`. Pick the levers first, then the structure. Never the reverse.
 
 ## Every growth team needs three things
 
@@ -30,6 +30,6 @@ Used by `plg-revenue-analysis` and `plg-transformation`. Pick the levers first, 
 ## Failure modes
 
 - **Growth as a side project.** A PM doing growth part-time loses to every feature deadline.
-- **Growth without data.** If you can't measure the lever, the first work item is instrumentation (`plg-data-setup`).
+- **Growth without data.** If you can't measure the lever, the first work item is instrumentation.
 - **Too many metrics.** A team that owns fifteen numbers moves none.
 - **Growth theatre.** Testing button colours when the value proposition is broken.

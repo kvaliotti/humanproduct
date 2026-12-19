@@ -1,9 +1,0 @@
-{
-  "name": "strategic-research",
-  "version": "2.0.0",
-  "description": "Research a market in plain language: map what people do, find the segments, estimate what they'd pay, size up competitors, and end with a one-page recommendation. Every fact is sourced; nothing is scored by guesswork.",
-  "author": { "name": "Konstantin Valiotti", "email": "valiotti.konst@gmail.com" },
-  "homepage": "https://kvaliotti.substack.com",
-  "license": "MIT",
-  "keywords": ["strategy", "market-research", "competitive-analysis", "segmentation", "pricing", "willingness-to-pay"]
-}

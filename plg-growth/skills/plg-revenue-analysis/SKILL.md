@@ -62,4 +62,4 @@ If they ask how to organise the team around these levers, use `${CLAUDE_PLUGIN_R
 
 ## Next skills
 
-Route each priority lever to its funnel skill: `acquisition-domain`, `activation-domain`, `retention-domain`, `monetisation-domain`. Can't measure the tree → `plg-data-setup`. PLG fit not yet established → `plg-readiness`.
+Activation is the priority lever → `activation-domain`. The free model is the lever → `acquisition-model-selector`. Can't measure the tree → instrument it first (the `event-tracking` plugin writes tracking plans). PLG fit not yet established → `plg-readiness`.

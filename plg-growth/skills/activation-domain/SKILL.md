@@ -62,7 +62,7 @@ Fix the step that loses the most users first, whatever the barrier type. A small
 - **Setup is not activation.** Completing onboarding means nothing if no value was delivered. Let users get value before you ask for setup.
 - **Speed matters as much as rate.** A high activation rate reached slowly often loses to a lower rate reached fast.
 - **Segments differ.** Channel, job, role, and intent can each have a different aha moment. Admin and end user, creator and viewer, usually need separate metrics.
-- **Activation ends nothing.** If activated users still churn, the gap is the hand-off to habit (what happens after the aha). Route to `retention-domain`.
+- **Activation ends nothing.** If activated users still churn, the gap is the hand-off to habit (what happens after the aha). That is a retention problem, so say so and don't keep tuning onboarding.
 - **Expect quarters, not weeks.** Segment → find supporting behaviours per segment → experiment → repeat.
 - **Good enough now beats perfect later.** If the quant is inconclusive, ship a metric from interviews and revisit.
 
@@ -74,4 +74,4 @@ Fix the step that loses the most users first, whatever the barrier type. A small
 
 ## Route elsewhere
 
-Signups are the bottleneck → `acquisition-domain`. Activated users churn → `retention-domain`. Need the revenue impact → `plg-revenue-analysis`. Broader diagnosis → `plg-orchestrator`.
+Need the revenue impact → `plg-revenue-analysis`. Signup form or landing page is the leak → the `cro-engine` plugin.

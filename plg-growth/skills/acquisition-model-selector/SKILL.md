@@ -59,4 +59,4 @@ Never state an expected conversion rate unless the user has a sourced comparable
 
 ## Next skills
 
-Design of the free/paid line → `monetisation-domain`. First-run experience → `activation-domain`. Fit not established → `plg-readiness`.
+First-run experience → `activation-domain`. Fit not established → `plg-readiness`.

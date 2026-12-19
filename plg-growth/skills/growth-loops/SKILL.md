@@ -1,6 +1,6 @@
 ---
 name: growth-loops
-description: "Design, evaluate, and optimize growth loops (viral, content, paid, sales), including k-factor and viral-coefficient math and network-effects analysis. Use for: growth loops, viral loop, referral loop, content or UGC loop, flywheel, compounding growth, loops vs funnels, k-factor, viral coefficient, network effects. Owns loop design and virality math. For acquisition channels or signup conversion, use acquisition-domain."
+description: "Design, evaluate, and optimize growth loops (viral, content, paid, sales), including k-factor and viral-coefficient math and network-effects analysis. Use for: growth loops, viral loop, referral loop, content or UGC loop, flywheel, compounding growth, loops vs funnels, k-factor, viral coefficient, network effects. Owns loop design and virality math."
 ---
 
 # Growth Loops
@@ -64,4 +64,4 @@ Keep it to about one page.
 - Ignore cycle time.
 - Treat a loop as the source of growth. It needs a base of organic or paid users to feed it.
 
-Route to `acquisition-domain` for channels, `monetisation-domain` for paid-loop unit economics, `product-led-sales` for sales loops, and `plg-orchestrator` for a broader diagnosis.
+Route to `product-led-sales` for sales loops and `plg-revenue-analysis` for what a loop is worth.

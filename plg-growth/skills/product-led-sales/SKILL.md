@@ -11,7 +11,7 @@ PLS is sales driven by product data. The buyer already uses the product. Sales s
 
 ## 1. Readiness gate
 
-Ask four questions. If the answer to the first or second is no, the user is **not ready**. Make fixing it the first action (route to `plg-data-setup`).
+Ask four questions. If the answer to the first or second is no, the user is **not ready**. Make fixing it the first action: usage tracked per account and synced to the CRM (the `event-tracking` plugin writes tracking plans).
 
 1. Can you map users to accounts (companies) and see usage by account?
 2. Can sales see that usage in the CRM?
@@ -66,4 +66,4 @@ Keep it to about one page. Offer outreach templates, pipeline stage metrics, or 
 - Go around the champion to reach the buyer. Give the champion the business case and ROI data instead.
 - Quote target conversion rates, team sizes, or comp splits as benchmarks. Use the user's own pipeline data.
 
-Route to `monetisation-domain` for enterprise packaging, `growth-loops` for sales loops, and `plg-orchestrator` for a broader diagnosis.
+Route to `growth-loops` for sales loops and `plg-revenue-analysis` for what expansion is worth.

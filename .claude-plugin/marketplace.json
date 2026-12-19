@@ -14,12 +14,6 @@
       "version": "0.3.0"
     },
     {
-      "name": "strategic-research",
-      "source": "./strategic-research",
-      "description": "Research a market in plain language: map what people do, find the segments, estimate what they'd pay, size up competitors, and end with a one-page recommendation. Every fact is sourced; nothing is scored by guesswork. Run end-to-end with /strategic-research or call any step standalone.",
-      "version": "2.0.0"
-    },
-    {
       "name": "pmm-define-and-review-positioning",
       "source": "./pmm-define-and-review-positioning",
       "description": "Product positioning toolkit: guided 10-step workshop, positioning review/audit, competitive alternatives deep dive, market frame selection, and sales story builder. Run end-to-end with positioning-orchestrator or invoke any skill standalone.",
@@ -46,8 +40,8 @@
     {
       "name": "plg-growth",
       "source": "./plg-growth",
-      "description": "Product-led growth help for PMs: check PLG fit, find the revenue lever that matters, choose freemium vs trial vs ungated, diagnose acquisition, activation, retention, monetisation and satisfaction, design growth loops and product-led sales, plan experiments, set up data, and restructure the org. Short answers by default, full analysis on request, no invented benchmarks.",
-      "version": "2.0.0"
+      "description": "Product-led growth help for PMs: check PLG fit, find the revenue lever that matters, choose freemium vs trial vs ungated, fix activation, design growth loops and product-led sales, and plan experiments. Short answers by default, full analysis on request, no invented benchmarks.",
+      "version": "3.0.0"
     },
     {
       "name": "event-tracking",
@@ -83,12 +77,6 @@
       "name": "user-story-review",
       "source": "./user-story-review",
       "description": "User story reviewer: reads a PRD or backlog and returns a one-page triage — the few systemic issues that will sink the milestone, a verdict per story (ready / needs conversation / reframe / split / not a user story), and rewrites for the worst offenders. Judges whether a story is true and useful rather than whether it matches the template: catches feature requests wearing story clothes, generic actors, fake value, technical layers sliced as stories, and outcomes outside the team's control. Grounded in Fifty Quick Ideas to Improve Your User Stories. Run with /user-story-review.",
-      "version": "0.1.0"
-    },
-    {
-      "name": "writing-review",
-      "source": "./writing-review",
-      "description": "Review a draft like a linter, not an editor. Five narrow reviewers (reader, structure, argument, evidence, prose) run in parallel as independent sub-agents; every finding is an exact quote, the problem it causes, and the smallest fix. Merged into one ranked review. The prose reviewer checks Zinsser-style clutter and AI-writing tells. Run with /writing-review:review-writing.",
       "version": "0.1.0"
     }
   ]
