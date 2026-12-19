@@ -1,44 +1,20 @@
-# PRD Workflow Plugin
+# prd-workflow
 
-End-to-end product requirements pipeline that turns messy input into engineering-ready PRDs, then stress-tests them for completeness.
+One skill, `agent-prd`: a one-screen PRD for a feature an agent or a developer will build.
 
-## What it does
+Install: `/plugin marketplace add kvaliotti/humanproduct`, then `/plugin install prd-workflow@human-led`.
 
-This plugin provides a 6-step sequential workflow:
+```
+/prd-workflow:agent-prd <feature outline, or path to a PRD to check>
+```
 
-1. **Review** messy input (notes, ideas, Slack dumps, brainstorms)
-2. **Draft** a structured PRD using a proven template
-3. **Evaluate** the PRD for missing use cases, edge cases, UI/UX gaps
-4. **Update** the PRD with accepted findings
-5. **Analyse** situations using the Sit/Beh behavioural framework
-6. **Update** the PRD with product-led mechanisms from the analysis
+An Agent PRD holds only what the owner alone can supply: why, what done looks like, what is fixed, what is out, and who decides the rest. The agent looks up everything else in the code, the docs and the data, so it asks about gaps only, at most five questions a round.
 
-## Skills
+What you get:
 
-### prd-draft
-Transforms unstructured product thinking into a structured PRD. Extracts problem signals, solution signals, user situations, and constraints from whatever input format you provide.
+- `PRD-<feature-name>.md`, about 60 lines: Why, Done means with two to seven cases, Fixed, Not this, Decisions, Yours, See first, Pointers. A small change gets no file; the playback message is the PRD.
+- Every line marked with its source: `owner`, `agent's call` or `ASSUMED`.
+- A playback message with at most five yes/no rulings, the ones where a wrong guess changes what gets built.
+- Your own PRD checked the same way, with your text and structure kept.
 
-**Trigger phrases:** "draft a PRD", "turn this into a product doc", "here's my rough idea", "write a spec"
-
-### prd-evaluate
-Systematically reviews a PRD across 12 evaluation categories to find missing use cases, implicit assumptions, edge cases, and UI/UX gaps. Each finding comes with a severity rating and suggested text to add.
-
-**Trigger phrases:** "evaluate my PRD", "find gaps", "what am I missing", "review my spec"
-
-### sit-beh
-Situation/Behaviour framework that grounds product design in real-life moments instead of abstract personas. Identifies target behaviours, uncovers barriers (don't know / don't want / can't), and generates concrete product-led mechanisms.
-
-**Trigger phrases:** "sit-beh analysis", "situation behaviour", "target behaviour", "behavioural barriers"
-
-## Usage
-
-### Full pipeline
-Provide your messy input and ask to "draft a PRD". After the draft, say "evaluate" to run gap analysis, then "sit-beh" for behavioural analysis. Each step enriches the PRD.
-
-### Individual skills
-Each skill works independently. You can run prd-evaluate on any existing PRD, or do a sit-beh analysis on any product description.
-
-## Output
-
-- PRD saved as `PRD-[feature-name].md` in the working directory
-- Sit/Beh framework saved in `.sitbeh/` directory for future reference
+Version 1.0 replaced `prd-draft` and `prd-evaluate`, which wrote and audited a long template PRD. `sit-beh` moved to the `designing-for-behaviour` plugin. The `user-story-review` plugin reviews an Agent PRD's cases.

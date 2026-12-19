@@ -1,6 +1,6 @@
 ---
 name: user-story-review
-description: Review user stories, epics, PRDs, or a backlog and return a short triage of what is actually wrong — feature requests wearing story clothes, generic actors, fake value statements, solution-led needs, technical layers sliced as stories, outcomes outside the team's control, stories too big or assumption-heavy to survive, and work that should not be a user story at all. Use when the user says "review my user stories", "review the stories in this PRD", "are these stories ready", "is this backlog any good", "check my epics", "these stories feel off", "split this story", "is this story too big", or asks whether a story is ready for refinement, sprint planning, or delivery. Also use after drafting or evaluating a PRD to stress-test its story set before engineering picks it up.
+description: Review user stories, epics, PRDs, or a backlog and return a short triage of what is actually wrong — feature requests wearing story clothes, generic actors, fake value statements, solution-led needs, technical layers sliced as stories, outcomes outside the team's control, stories too big or assumption-heavy to survive, and work that should not be a user story at all. Use when the user says "review my user stories", "review the stories in this PRD", "are these stories ready", "is this backlog any good", "check my epics", "these stories feel off", "split this story", "is this story too big", or asks whether a story is ready for refinement, sprint planning, or delivery. Also use after writing a PRD to stress-test its cases or story set before engineering picks it up.
 user-invocable: true
 argument-hint: [path to PRD/backlog file, or paste stories — blank to auto-discover]
 ---
@@ -20,11 +20,11 @@ A reviewer that returns forty questions has not saved anyone time — it has mov
 In order:
 
 1. A path or pasted stories in the invocation.
-2. Newest `PRD-*.md` in the working directory (the `prd-workflow` plugin writes this name).
+2. Newest `PRD-*.md` in the working directory (the `prd-workflow` plugin's `agent-prd` writes this name).
 3. Any file that looks like a backlog/epic/story list.
 4. Otherwise ask for the PRD — do not review stories with no surrounding context.
 
-If the file has no user stories, say so and stop. Do not invent stories to review.
+If the file has no user stories, say so and stop. Do not invent stories to review. One exception: an Agent PRD lists **Cases** (situation → what the user does → what they get) instead of stories. Review the Cases as the items, read its Why, Done means, Fixed and Not this as the context, and do not report the missing story syntax.
 
 ## Step 2 — Read the PRD context before any individual story
 
@@ -72,7 +72,7 @@ Then produce the review per `references/output-contract.md`. Use `references/spl
 
 ## Chaining
 
-Pairs with the `prd-workflow` plugin: `prd-draft` → `prd-evaluate` → `sit-beh` → this review, as the last gate before engineering. When stories fail on behaviour change or barriers, `sit-beh` is the tool that fixes them.
+Pairs with the `prd-workflow` plugin: `agent-prd` writes the PRD, and this review is the last gate on its Cases, or on the stories derived from it, before engineering. When items fail on behaviour change or barriers, `sit-beh` (designing-for-behaviour plugin) is the tool that fixes them.
 
 ## Source
 

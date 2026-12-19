@@ -10,8 +10,8 @@
     {
       "name": "prd-workflow",
       "source": "./prd-workflow",
-      "description": "End-to-end PRD pipeline: draft, evaluate gaps, brainstorm real-world situations/behaviours",
-      "version": "0.3.0"
+      "description": "One-screen PRDs for features an agent or a developer will build: only what the owner alone can supply (why, what done looks like, what is fixed, what is out, who decides the rest), every line marked with its source, and at most five yes/no rulings to confirm.",
+      "version": "1.0.0"
     },
     {
       "name": "pmm-define-and-review-positioning",
@@ -64,8 +64,8 @@
     {
       "name": "designing-for-behaviour",
       "source": "./designing-for-behaviour",
-      "description": "Review how well a product experience — an existing codebase or an idea/PRD — drives user behaviour, adoption, and engagement. Four behavioural-science lenses find anchored gaps; an anti-bloat coherence review and ethics gate turn them into at most three sequenced core moves plus a 'deliberately NOT adding' list, in a two-page report with no invented score. Run with /designing-for-behaviour.",
-      "version": "1.0.0"
+      "description": "Behavioural design for product work. Review how well an existing product or a PRD drives behaviour, adoption and engagement: four lenses find anchored gaps, and an anti-bloat review and ethics gate cut them to at most three core moves, with no invented score. Or work out a feature's real-life situations, barriers and mechanisms with sit-beh. Run with /designing-for-behaviour.",
+      "version": "1.1.0"
     },
     {
       "name": "prototype-with-ai",
@@ -77,7 +77,7 @@
       "name": "user-story-review",
       "source": "./user-story-review",
       "description": "User story reviewer: reads a PRD or backlog and returns a one-page triage — the few systemic issues that will sink the milestone, a verdict per story (ready / needs conversation / reframe / split / not a user story), and rewrites for the worst offenders. Judges whether a story is true and useful rather than whether it matches the template: catches feature requests wearing story clothes, generic actors, fake value, technical layers sliced as stories, and outcomes outside the team's control. Grounded in Fifty Quick Ideas to Improve Your User Stories. Run with /user-story-review.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ]
 }

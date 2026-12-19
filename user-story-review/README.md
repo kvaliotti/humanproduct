@@ -58,7 +58,7 @@ Depth is available on request. It is never the default — a review you have to 
 
 ## Pairs with
 
-`prd-workflow`: `prd-draft` → `prd-evaluate` → `sit-beh` → **user-story-review**, as the last gate before engineering picks it up. Auto-discovers the `PRD-*.md` that pipeline writes.
+`prd-workflow`: `agent-prd` → **user-story-review**, as the last gate before engineering picks it up. Auto-discovers the `PRD-*.md` that `agent-prd` writes and reviews its Cases when it has no user stories. For items that fail on behaviour change or barriers, use `sit-beh` in the `designing-for-behaviour` plugin.
 
 ## Source
 

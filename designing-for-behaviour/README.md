@@ -26,6 +26,14 @@ intake → 4 lenses in parallel → rank gaps → coherence & anti-bloat review 
 
 It **evaluates and recommends**; it does not implement.
 
+## sit-beh: situations before design
+
+```
+/designing-for-behaviour:sit-beh <PRD path or feature description>
+```
+
+The second skill works before there is anything to review. It replaces personas with real moments: one situation, the behaviour wanted in it, what stops it (don't know / don't want / can't), and the product mechanism that removes each barrier. It writes to `.sitbeh/`, replies in under 200 words, and proposes changes to a PRD's cases as yes/no items instead of editing it.
+
 ## The four lenses
 
 | Lens (agent) | Source | Owns |
@@ -44,6 +52,7 @@ Four lenses each generate good recommendations. Concatenated, they produce strea
 | Component | Role |
 |---|---|
 | `skills/designing-for-behaviour` | Orchestrator and `/designing-for-behaviour` entry point |
+| `skills/sit-beh` | Situations, barriers and mechanisms for a feature, before it is designed |
 | `agents/*-analyst.md` | The four parallel lens-analysts (read-only) |
 | `references/foundations.md` | Definitions, anti-slop contract, internal 0/1/2/N-A rating, intake, lens carve-up, lens-analyst protocol |
 | `references/lens-*.md` | The four lens checklists |

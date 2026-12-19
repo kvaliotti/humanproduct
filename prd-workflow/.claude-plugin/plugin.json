@@ -1,9 +1,9 @@
 {
   "name": "prd-workflow",
-  "version": "0.3.0",
-  "description": "End-to-end PRD creation pipeline: draft from messy input, evaluate for missing use cases and UX gaps, then run sit-beh behavioural analysis. Turns rough product thinking into engineering-ready specs.",
+  "version": "1.0.0",
+  "description": "One-screen PRDs for features an agent or a developer will build: only what the owner alone can supply (why, what done looks like, what is fixed, what is out, who decides the rest), every line marked with its source, and at most five yes/no rulings to confirm.",
   "author": {
     "name": "Konstantin Valiotti"
   },
-  "keywords": ["prd", "product-management", "sit-beh", "requirements", "spec"]
+  "keywords": ["prd", "product-management", "agent-prd", "requirements", "spec"]
 }

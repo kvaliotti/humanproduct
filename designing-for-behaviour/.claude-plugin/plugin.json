@@ -1,7 +1,7 @@
 {
   "name": "designing-for-behaviour",
-  "version": "1.0.0",
-  "description": "Review how well a product experience — an existing codebase or an idea/PRD — drives user behaviour, adoption, and engagement. Four behavioural-science lenses find anchored gaps; an anti-bloat coherence review and ethics gate turn them into at most three sequenced core moves plus a 'deliberately NOT adding' list, in a two-page report with no invented score.",
+  "version": "1.1.0",
+  "description": "Behavioural design for product work. Review how well an existing product or a PRD drives behaviour, adoption and engagement: four lenses find anchored gaps, and an anti-bloat review and ethics gate cut them to at most three core moves, with no invented score. Or work out a feature's real-life situations, barriers and mechanisms with sit-beh.",
   "author": {
     "name": "Konstantin Valiotti",
     "email": "valiotti.konst@gmail.com"
@@ -16,6 +16,7 @@
     "retention",
     "habit-formation",
     "activation",
-    "ux"
+    "ux",
+    "sit-beh"
   ]
 }
