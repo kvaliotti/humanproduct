@@ -10,19 +10,14 @@ A Claude Code plugin marketplace (not an application). No build, lint, or test s
 
 ```
 .claude-plugin/marketplace.json   # marketplace manifest — lists every plugin in the repo
-prd-workflow/                     # plugin (directory referenced by marketplace.json)
+prd-workflow/                     # plugin — one skill, agent-prd (replaced prd-draft / prd-evaluate)
   .claude-plugin/plugin.json      # plugin manifest (name, version, description, keywords)
-  skills/<skill-name>/SKILL.md    # each skill: YAML frontmatter + markdown body
-  skills/<skill-name>/references/ # optional supporting docs the skill reads at runtime
-strategic-research/               # plugin — five short skills + the /strategic-research command
+  skills/agent-prd/SKILL.md       # each skill: YAML frontmatter + markdown body
+  skills/agent-prd/references/    # template.md, examples.md (invented examples)
+pmm-define-and-review-positioning/ # plugin — three short skills, no slash commands
   .claude-plugin/plugin.json
-  commands/strategic-research.md  # slash command (description, argument-hint)
-  skills/<skill-name>/SKILL.md    # no per-skill references, assets, or templates
-  references/plain-writing.md     # the one shared file: writing rules every skill follows
-pmm-define-and-review-positioning/ # plugin — six skills, no slash commands
-  .claude-plugin/plugin.json
-  skills/<skill-name>/SKILL.md
-  skills/<skill-name>/references/
+  skills/<skill-name>/SKILL.md    # positioning-workshop, positioning-review, market-frame-selector
+  references/pressure-test.md     # the one shared file: nine tests with pass / weak / fail criteria
 user-research/                    # plugin — three skills + one agent (modelled on sales-call-analysis)
   .claude-plugin/plugin.json
   skills/<skill-name>/SKILL.md    # plan-research, analyze-interviews, synthesize-research
@@ -35,10 +30,10 @@ sales-call-analysis/              # plugin — two skills + one agent; the refer
   .claude-plugin/plugin.json
   skills/<skill-name>/SKILL.md    # analyze-sales-call, aggregate-call-analyses
   agents/call-analyst.md          # one per client, spawned by analyze-sales-call
-plg-growth/                       # plugin — fourteen short skills (~50–100 lines each), no slash commands
+plg-growth/                       # plugin — seven short skills (~50–80 lines each), no slash commands
   .claude-plugin/plugin.json
   skills/<skill-name>/SKILL.md    # only plg-readiness and acquisition-model-selector keep one reference each
-  references/                     # problem-solving-backbone, work-plan-template, team-structuring (shared)
+  references/                     # problem-solving-backbone, team-structuring (shared)
 event-tracking/                   # plugin — three skills, no slash commands
   .claude-plugin/plugin.json
   skills/<skill-name>/SKILL.md    # analytics-use-cases, event-definition, tracking-plan-review
@@ -53,9 +48,10 @@ design-system-master/             # plugin — orchestrator + three skills (revi
   skills/create-design-system/assets/DESIGN.template.md  # scaffold the create skill writes out
   references/                     # plugin-root shared refs (format, a11y, patterns, archetypes, codebase-bridge)
   references/exemplars/           # 2 curated real DESIGN.md specs (Linear, Binance) at the two ends of the archetype range
-designing-for-behaviour/          # plugin — orchestrator skill + FOUR analyst AGENTS
+designing-for-behaviour/          # plugin — orchestrator skill + FOUR analyst AGENTS, plus the sit-beh skill
   .claude-plugin/plugin.json
   skills/designing-for-behaviour/SKILL.md   # orchestrator + /designing-for-behaviour entry point
+  skills/sit-beh/SKILL.md         # situations, barriers and mechanisms for a feature, before it is designed
   agents/<lens>-analyst.md        # behavioural-loop / cognitive-ease / capability-results / control-autonomy (read-only inspection)
   references/                     # plugin-root shared refs (foundations, 4 lens-*.md, ethics, coherence-and-anti-bloat, report-template)
 prototype-with-ai/                # plugin — one entry skill + seven user-invoked stage/method skills; no agents, no hooks
@@ -68,11 +64,10 @@ user-story-review/                # plugin — one skill; user-story reviewer wi
   .claude-plugin/plugin.json
   skills/user-story-review/SKILL.md
   skills/user-story-review/references/   # review-rubric, output-contract, splitting-patterns (single-skill → per-skill, not plugin-root)
-writing-review/                   # plugin — one skill + one agent (sales-call-analysis shape); five parallel reviewers + merge
+consulting-review/                # plugin — one skill; scored review of a strategy document
   .claude-plugin/plugin.json
-  skills/review-writing/SKILL.md  # orchestration, the five reviewer specs, findings format, merge rules
-  skills/review-writing/references/writing-rules.md  # Zinsser-style clutter + AI-writing tells (the only reference)
-  agents/writing-reviewer.md      # spawned once per reviewer (reader/structure/argument/evidence/prose)
+  skills/consulting-review/SKILL.md
+  skills/consulting-review/references/   # rubric (seven weighted criteria, caps, bands), minto, strategy-strength
 ```
 
 Note: `design-md-corpus/` at the repo root (74 product `DESIGN.md` files) is **grounding data, not a plugin** — it is untracked and must not be registered in `marketplace.json` or shipped. The `design-system-master` plugin distills it into `references/` + 2 curated `references/exemplars/`; it does not ship the full corpus.
@@ -90,13 +85,13 @@ Every `SKILL.md` starts with YAML frontmatter:
 
 Skill bodies are prose instructions the model follows at activation time. They can reference sibling files via relative paths (e.g., `references/prd-template.md`, `assets/html-template.html`).
 
-**Shared references (cross-skill).** When a reference is used by more than one skill in a plugin, it lives once at the plugin root (`<plugin>/references/…`) and skills point to it with the absolute plugin variable `${CLAUDE_PLUGIN_ROOT}/references/<file>.md` — not a per-skill copy. This is the standard for de-duplicated content across the marketplace (e.g. `plg-growth/references/problem-solving-backbone.md`, `strategic-research/references/plain-writing.md`, `event-tracking/references/platform-constraints.md`). Keep single-skill references under that skill's own `references/`. When you delete or move a reference, grep the whole plugin for its path (both `references/…` and `${CLAUDE_PLUGIN_ROOT}/…` forms) and fix every pointer.
+**Shared references (cross-skill).** When a reference is used by more than one skill in a plugin, it lives once at the plugin root (`<plugin>/references/…`) and skills point to it with the absolute plugin variable `${CLAUDE_PLUGIN_ROOT}/references/<file>.md` — not a per-skill copy. This is the standard for de-duplicated content across the marketplace (e.g. `plg-growth/references/problem-solving-backbone.md`, `pmm-define-and-review-positioning/references/pressure-test.md`, `event-tracking/references/platform-constraints.md`). Keep single-skill references under that skill's own `references/`. When you delete or move a reference, grep the whole plugin for its path (both `references/…` and `${CLAUDE_PLUGIN_ROOT}/…` forms) and fix every pointer.
 
 ## Quality bar (every plugin)
 
 The marketplace was slimmed in Oct 2026 (plg-growth 14.8k → 1.1k lines, cro-engine 2.7k → 62, event-tracking 1.9k → 0.5k, design-system-master 4.9k → 2.3k). Don't let these come back:
 
-- **No invented scores.** No 0–100 / percentage / 1–5 maturity scorecards, no confidence percentages, no "iterate until the average is 90". Measured ratios and rubric-defined pass/weak/fail with stated criteria are fine.
+- **No invented scores.** No 0–100 / percentage / 1–5 maturity scorecards, no confidence percentages, no "iterate until the average is 90". Measured ratios and rubric-defined pass/weak/fail with stated criteria are fine. Two owner-granted exceptions: `prototype-with-ai` (evaluator-written scores, see its section) and `consulting-review` (its 100-point weighted rubric).
 - **No role-played panels of real named experts.** Fold any useful check into a one-line rule.
 - **No benchmark without a named source.** Otherwise "measure your own baseline".
 - **No textbook.** Name a framework in one line; don't teach it. Keep what the model wouldn't do unprompted: decision rules, practitioner opinions, gates, output contracts.
@@ -109,51 +104,37 @@ Slash commands live in `<plugin>/commands/<name>.md` with frontmatter:
 - `description` — shown in the command picker and used for matching
 - `argument-hint` — placeholder text for the argument field
 
-The body is the prompt the command runs. `strategic-research/commands/strategic-research.md` is the working example.
+The body is the prompt the command runs. No plugin ships a command at the moment (the last one went with `strategic-research`); new entry points go in `skills/`.
 
 ## prd-workflow architecture
 
-The three skills form a sequential pipeline that enriches a single `PRD-[feature-name].md` file in the user's working directory:
+One skill, `agent-prd`, ported in Dec 2026 from the owner's working skill. It replaced `prd-draft` and `prd-evaluate`, which wrote and audited a long template PRD (don't bring them back).
 
-1. `prd-draft` — writes the initial PRD from messy input, using `references/prd-template.md`
-2. `prd-evaluate` — runs gap analysis against `references/evaluation-checklist.md`; the user accepts/rejects findings, PRD is updated
-3. `sit-beh` — runs Situation/Behaviour analysis on the PRD's situations section, adds new user stories and acceptance criteria; also writes to `.sitbeh/` in the user's working directory
-
-Each skill's SKILL.md describes the handoff to the next. When editing one, keep the chaining instructions at the end of the file consistent with the others.
-
-## strategic-research architecture
-
-Five short skills run in order by `/strategic-research` (resume with `--from=N`). Each writes one markdown file to a `strategic-research/` subfolder of the user's working directory under a **fixed step-numbered name** and reads whichever earlier files exist:
-
-1. `industry-process-map` → `01-industry-process-map.md` — workflow steps and how each gets done today
-2. `audience-segment-research` → `02-audience-segments.md` — segments, how to spot them, who to target first
-3. `willingness-to-pay-research` → `03-willingness-to-pay.md` — current spend, price range to test, arithmetic shown
-4. `competitor-evaluation` → `04-competitor-evaluation.md` — competitor table, why people pick/leave, gaps
-5. `strategic-synthesis-report` → `05-summary.md` — one page: answer, where to play, how to win, risks, next steps
-
-- **Plain output is the load-bearing idea.** v1 produced incomprehensible output (YAML handoffs, confidence percentages, tension taxonomies, 7 Powers grids, a Chart.js HTML report). v2 deleted all of that. Every skill follows `references/plain-writing.md`: short sentences, no framework jargon in the output, real names and numbers, a source for every fact or an explicit **(assumption)**, no made-up scores, ≤2 pages per file, and a closing **What we don't know**. Do not reintroduce YAML handoffs, numeric confidence, scoring rubrics, per-skill reference libraries, or an HTML report.
-- Each SKILL.md is a numbered list of output sections plus a few rules (the sales-call-analysis shape). Keep them that short.
-- Chaining is by the fixed filenames only. Don't switch to slug-derived filenames or absolute paths — that broke `--from` resume historically.
+- **An Agent PRD holds only what the owner alone can supply**: why, what done looks like (with two to seven Cases: situation → what the user does → what they get), what is fixed, what is out, and who decides the rest. Everything an agent can read from the code, docs or data stays out. About 60 lines; past 100 it is split.
+- **Look up before asking.** Questions cover gaps only, at most five a round, each with a recommended answer.
+- **Every line names its source**: `owner` (quoted or dated), `agent's call`, or `ASSUMED`. The playback message carries at most five yes/no rulings, the load-bearing lines the owner never said.
+- A small change gets no file; the playback is the PRD. Otherwise the file is `PRD-<feature-name>.md`. **Keep that filename**: `user-story-review` and `sit-beh` discover PRDs by the `PRD-*.md` glob.
+- `references/examples.md` holds two invented PRDs that set the size. Keep them invented; the originals described a private product.
+- Not yet tested against a no-skill baseline in this repo.
 
 ## pmm-define-and-review-positioning architecture
 
-Six skills forming a positioning toolkit based on the 5+1 framework (Competitive Alternatives → Unique Attributes → Value Themes → Target Market → Market Category → optional Trends). Re-reviewed in Oct 2026 and deliberately **kept at six**: each standalone skill is a real entry point ("should we create a category?", "find our differentiators", "turn our positioning into a pitch"), and the apparent duplication is standalone vs orchestrated modes.
+Three short skills (53–59 lines each), rebuilt in Dec 2026 from six. The components are worked in a fixed order: competitive alternatives → unique attributes → value themes with proof → who cares most → market category → trend (optional).
 
-1. `positioning-workshop` — full guided 10-step process producing a filled 5+1 canvas, narrative, and pressure test results
-2. `positioning-review` — audits existing positioning against the 9-question pressure test (pass/weak/fail with defined criteria in `pressure-test-scoring.md`; tests that can't be judged from a document are marked ❓ Ask; stated mapping to Pass / Needs Work / Major Rework)
-3. `competitive-alternatives` — deep dive into Steps 4-6 (alternatives → attributes → value themes)
-4. `market-frame-selector` — Step 8 decision tool: Head to Head vs Big Fish Small Pond vs Create a New Game
-5. `sales-story-builder` — translates a completed canvas into a 7-stage sales narrative plus story-on-a-page
-6. `positioning-orchestrator` — runs the skills in sequence (workshop → market frame → trend → capture → sales story) with phase-boundary confirmations
+1. `positioning-workshop` — builds `positioning-<product>.md` (one-page canvas, narrative, stop/start saying, nine test results, unproven lines). It contains the alternatives / attributes / value-themes work that used to be `competitive-alternatives`, and a sales pitch outline on request (what is left of `sales-story-builder`). Step 5 reads `market-frame-selector` by path.
+2. `positioning-review` — one-page audit of existing positioning: verdict (Pass / Needs work / Major rework, with a stated mapping), top three fixes, nine test results with evidence. Tests a document can't answer are marked **ask**.
+3. `market-frame-selector` — Head to Head vs Big Fish, Small Pond vs Create a New Game.
 
-YAML blocks are emitted **only under the orchestrator** (`phase_1_output` … `phase_4_output`) as in-conversation checkpoints; standalone runs never print them. Shared content lives once in plugin-root `references/` (`three-styles.md`, `case-studies.md`, `pressure-test.md` — the canonical 9 tests plus the workshop loop-back procedure).
+- **Keep the checks and defaults; they are the value**: the substitution test done with a real competitor's name, a target narrow enough for a 50-account list and ten names now, two rejected market options always written down, Big Fish, Small Pond as the default, and proof per value theme or the theme is marked **(unproven)**.
+- `references/pressure-test.md` is the one shared file: nine tests with pass / weak / fail criteria and the step to return to.
+- Don't reintroduce the orchestrator, YAML handoffs, the component scorecard, the case-studies file, or a taught version of the framework.
 
 ## user-research architecture
 
 Three skills and one agent, deliberately built in the same shape as `sales-call-analysis` (v0.x had six build/evaluate skills and ~6,000 lines of methodology references; v1 replaced them):
 
 1. `plan-research` — decision, riskiest assumptions, research questions (≤5), optional target behaviour, screening by past behaviour, and a Mom-Test interview guide, in one file: `research/plan-<topic>.md`.
-2. `analyze-interviews` — confirms the setup with the user, then spawns one `user-research:interview-analyst` (Opus) per participant. The skill's **Analysis** section is the spec the agent follows; the orchestrator passes the agent `${CLAUDE_PLUGIN_ROOT}/skills/analyze-interviews/SKILL.md`. Writes `research/analyses/<participant>.md`: numbered sections alternating analysis and verbatim quotes, with barriers tagged don't know / can't / don't want (the same lens as `prd-workflow`'s `sit-beh`) and hypotheticals marked **(said, not done)**.
+2. `analyze-interviews` — confirms the setup with the user, then spawns one `user-research:interview-analyst` (Opus) per participant. The skill's **Analysis** section is the spec the agent follows; the orchestrator passes the agent `${CLAUDE_PLUGIN_ROOT}/skills/analyze-interviews/SKILL.md`. Writes `research/analyses/<participant>.md`: numbered sections alternating analysis and verbatim quotes, with barriers tagged don't know / can't / don't want (the same lens as `sit-beh` in `designing-for-behaviour`) and hypotheticals marked **(said, not done)**.
 3. `synthesize-research` — one sub-agent per dimension (pains, goals, barriers, workarounds) builds theme → finding tables with participants, quotes, and counts (count = participants, not quotes), then the skill writes answers to the plan's research questions and marks each assumption confirmed / killed / open: `research/YYYY-MM-DD-synthesis.md`.
 
 Contract: the `research/` folder layout and the analysis section numbers (synthesize-research maps dimensions to them). Change one, change the other.
@@ -181,14 +162,13 @@ Contract: the aggregate skill maps dimensions to the analysis section numbers (1
 
 ## plg-growth architecture
 
-Fourteen short skills (~50–100 lines each) in a hub-and-spoke model, with `plg-orchestrator` routing by a table to all 13 spokes by their real names:
+Seven short skills, cut from fourteen in Dec 2026 (v3). There is no orchestrator: Claude Code routes by each skill's description.
 
 - **Fit and levers:** `plg-readiness` (does the free experience prove what buyers decide on?), `plg-revenue-analysis` (revenue driver tree, sensitivity, which lever)
-- **Acquisition:** `acquisition-model-selector` (freemium / trial / reverse trial / ungated / demo; `references/model-playbooks.md`), `acquisition-domain` (points to `growth-loops` for viral math and `cro-engine` for signup forms)
-- **Funnel stages:** `activation-domain`, `retention-domain`, `monetisation-domain`, `satisfaction-domain`
-- **Cross-cutting:** `growth-loops`, `product-led-sales`, `plg-experimentation`, `plg-data-setup` (PLG-specific data only; full tracking plans go to the `event-tracking` plugin), `plg-transformation`
+- **Free model and first value:** `acquisition-model-selector` (freemium / trial / reverse trial / ungated / demo; `references/model-playbooks.md`), `activation-domain`
+- **Growth:** `growth-loops`, `product-led-sales`, `plg-experimentation`
 
-Every skill answers the question directly by default and runs its full analysis (≤1 page: bottom line, top hypotheses, what we don't know, next step) only on request. Plugin-root `references/`: `problem-solving-backbone.md` (eight short house rules, not a methodology tutorial), `work-plan-template.md` (only when a work plan is asked for), `team-structuring.md` (used by revenue-analysis and transformation). No per-skill work-plan examples, no maturity scores, no unsourced benchmarks: the only number kept is Sean Ellis's 40% "very disappointed" bar. No YAML handoffs: the orchestrator routes by reading context.
+Every skill answers the question directly by default and runs its full analysis (≤1 page: bottom line, top hypotheses, what we don't know, next step) only on request. Plugin-root `references/`: `problem-solving-backbone.md` (eight short house rules, not a methodology tutorial) and `team-structuring.md` (used by revenue-analysis). No maturity scores, no unsourced benchmarks, no YAML handoffs. Removed in v3: `plg-orchestrator`, `acquisition-domain`, `retention-domain`, `monetisation-domain`, `satisfaction-domain`, `plg-data-setup`, `plg-transformation`. Don't re-add a funnel-stage skill without a baseline run showing it beats the plain model; tracking plans go to the `event-tracking` plugin and signup or landing pages to `cro-engine`.
 
 ## event-tracking architecture
 
@@ -226,6 +206,7 @@ Pipeline (`skills/designing-for-behaviour/SKILL.md`): intake (once, shared) → 
 - **Plugin-root refs** shared by skill and agents: `foundations.md` (defs, intake, internal rating scale, lens carve-up, analyst protocol), `lens-{behavioural-loop,cognitive-ease,capability-results,control-autonomy}.md`, `ethics-and-dark-patterns.md`, `coherence-and-anti-bloat.md`, `report-template.md`.
 - **The anti-bloat coherence review is the load-bearing idea** (`coherence-and-anti-bloat.md`): turns four lenses of additive recommendations into the smallest set, enforces an archetype-calibrated complexity budget, prefers embedding over adding, runs a subtraction pass. Keep it and the N/A discipline intact.
 - **Anchors + ethics by contract.** Every gap/rec carries a concrete anchor (screen/flow/`file:line`/quoted copy/PRD section); the ethics gate reframes or cuts manipulative recommendations, and autonomy wins conflicts.
+- **`sit-beh` is the second skill** (moved here from `prd-workflow` in Dec 2026 and cut from 141 to about 70 lines). It works before there is anything to review: situation sentence → ideal actions → barriers (don't know / don't want / can't) → mechanisms → reinforcement, written to `.sitbeh/`. It replies in at most 200 words, writes a barrier only when it can name a reason, checks reinforcement against `ethics-and-dark-patterns.md`, and **proposes changes to a PRD's cases as yes/no items instead of editing the PRD**. Don't restore the old behaviour of adding user stories, acceptance criteria and FAQ entries to the PRD, or the promise that later sessions will read `.sitbeh/` on their own.
 
 ## prototype-with-ai architecture
 
@@ -240,7 +221,7 @@ Load-bearing ideas, each from an observed failure (baseline runs on the eval fix
 - **The agent asks for product decisions; it does not make them.** Without the plugin a thin request gets built at once on the agent's own idea. Direction picks wait for the user even under "go".
 - **A basic that fails becomes a proposed action with its effects and a yes/no.** Nothing is fixed silently.
 - **New components are reported as proposals, not blocked.** The design system wins over the tells list.
-- **Scores are an indicator of direction, written by the evaluator.** Owner ruling, 2026-12-19: "The numbers are simply indicators if it moves in the right direction (eval direction) or not… the persona doing evaluation first defines the scoring (it will be prototype-specific, not universal or pre-scripted, each time), then uses its own scoring to evaluate." So each evaluator writes its own scoring for this prototype, it is saved beside the prototype and kept fixed, and one judge scores the new version and the one before it. This is the one exception to the quality bar's "no invented scores". Still out: a target ("iterate until 90"), a scoring rubric shipped with the plugin, and letting a number overrule a finding or the user's ruling.
+- **Scores are an indicator of direction, written by the evaluator.** Owner ruling, 2026-12-19: "The numbers are simply indicators if it moves in the right direction (eval direction) or not… the persona doing evaluation first defines the scoring (it will be prototype-specific, not universal or pre-scripted, each time), then uses its own scoring to evaluate." So each evaluator writes its own scoring for this prototype, it is saved beside the prototype and kept fixed, and one judge scores the new version and the one before it. This is one of the two exceptions to the quality bar's "no invented scores" (the other is `consulting-review`). Still out: a target ("iterate until 90"), a scoring rubric shipped with the plugin, and letting a number overrule a finding or the user's ruling.
 - **The mindset section of the post is mechanics, not text.** Nothing lectures the user; the rules are who decides what, and that "done" means each situation in the brief works.
 - **Short replies.** If an edit makes replies longer, it is a regression.
 
@@ -250,7 +231,7 @@ Don't add agents, hooks, scripts, a persona library or a rubric file without a f
 
 One skill (`/user-story-review`) that reads a PRD/backlog and reviews its user stories. Deliberately the smallest plugin here — its design is mostly about what it *refuses* to emit.
 
-Pipeline in `skills/user-story-review/SKILL.md`: find input (arg → newest `PRD-*.md` → any backlog-shaped file → ask) → read PRD context → classify every item into one of five verdicts (READY / NEEDS CONVERSATION / REFRAME / SPLIT-EXPERIMENT / NOT A USER STORY) against the six gates → **triage** → emit.
+Pipeline in `skills/user-story-review/SKILL.md`: find input (arg → newest `PRD-*.md` → any backlog-shaped file → ask) → read PRD context (an Agent PRD's Cases are reviewed as the items) → classify every item into one of five verdicts (READY / NEEDS CONVERSATION / REFRAME / SPLIT-EXPERIMENT / NOT A USER STORY) against the six gates → **triage** → emit.
 
 - **The output budget is the load-bearing idea.** `references/output-contract.md` caps the review at ~1 page: verdict + at most **three** systemic issues + one table row per story + rewrites for the **worst three only**, then a footer naming what's being withheld (splitting options, full question list, non-story work). Depth is pull, never push. The original skill mandated 8 sections including chapter citations, which on a 30-story PRD produced ~10 pages — i.e. it moved the work instead of doing it. **Do not reintroduce sections, raise the caps, or let the rubric be transcribed into the output.** If editing makes the review longer, it is a regression.
 - **Substance over syntax.** The reviewer judges whether a story is true and useful, never template compliance; nonstandard syntax is explicitly not a finding, and wording is not reportable unless it causes real misunderstanding.
@@ -259,21 +240,27 @@ Pipeline in `skills/user-story-review/SKILL.md`: find input (arg → newest `PRD
 - **Missing context is a finding, not a blank to fill.** Verdict becomes "Not reviewable yet"; never invent a segment or metric to enable a rewrite.
 - References are **per-skill** (`skills/user-story-review/references/`), not plugin-root — correct here because there is only one skill. If a second skill lands and shares them, move them to the plugin root and switch pointers to `${CLAUDE_PLUGIN_ROOT}/references/…`.
 - Grounding: *Fifty Quick Ideas to Improve Your User Stories* (Adzic/Evans/Korac). Distilled into the rubric and splitting patterns; the book's chapter list and per-finding chapter citations were **deliberately cut** (they consumed output space and helped no reader). Don't re-add a traceability file or chapter numbers.
-- Chains off `prd-workflow` by **filename convention** — it auto-discovers the `PRD-[feature-name].md` that `prd-draft` writes, as the last gate before engineering. Keep that glob working if the PRD filename convention changes.
+- Chains off `prd-workflow` by **filename convention** — it auto-discovers the `PRD-<feature-name>.md` that `agent-prd` writes, as the last gate before engineering. Keep that glob working if the PRD filename convention changes.
 
-## writing-review architecture
+## consulting-review architecture
 
-One skill and one agent, built in the `sales-call-analysis` shape. The idea: **a reviewer detects defects, it does not improve the writing** — five linters and a merge, not five writing experts.
+One skill, published in Dec 2026 from the owner's own `consulting-strategy-review`. It judges a strategy document against the bar a CEO holds a top-tier strategy firm to.
 
-1. `review-writing` — infers the brief (purpose, reader, desired change), confirms it with the user, then spawns one `writing-review:writing-reviewer` (Opus) per reviewer in one message: **reader**, **structure**, **argument**, **evidence**, **prose** (`--only` runs a subset). Reviewers never see each other's output (avoids anchoring). The orchestrator then **merges** — dedupe, root-cause grouping, rank, `Found by:` — and must not review the draft again or add findings.
-2. The skill's **Reviewers** section is each agent's whole spec (one paragraph per reviewer); **Findings** is the shared output contract: `[Major|Minor] title` → exact quote → Problem → smallest Fix. No quote, no finding; ≤6 findings per reviewer; repeats collapse into one finding with a count.
+Steps in `skills/consulting-review/SKILL.md`: get the whole doc → frame it (reader, decision, question) → reconstruct the Minto pyramid and list orphan sections → thread ledger (closed / parked / hanging) → so-what ladder per section → stress-test the strategy and recompute every number → score seven criteria → red team → ranked fixes with the top three written out. Chat summary ≤250 words plus a report file; the reviewed doc is never edited.
 
-- **Precision over recall, scope discipline over coverage.** Keep reviewers orthogonal: overlap is a bug. Don't add reviewers (tone, grammar, hooks, concision…) without repeated evidence from real drafts that none of the five catches a class of problem.
-- `references/writing-rules.md` is deliberately short: ~6 Zinsser rules and ~11 AI-writing tells. The prose reviewer flags them only when they cost the reader something, and the plugin's own output follows them. Don't grow it into a style guide or banned-word list.
+- **The 100-point weighted score stays.** It is an owner-granted exception to "no invented scores" (owner, 2026-12-19: "It's OK, leave as is; it calculates the scores smartly"). Each score cites the doc's location and the reason, and caps apply for fatal gaps. Don't strip it, and don't copy the pattern to other plugins.
+- **Named firms stay** (McKinsey, BCG, Bain as the bar; owner: "I think it may be OK"). This is a standard to judge against, not a role-played panel.
+- **Every finding is labelled argument or substance**, because rewriting a doc won't fix a weak strategy.
+- **Nothing private in it.** The original named a person, two private sibling skills and a personal vault layout; all were removed. Don't add reader-specific predictions, private skill names or vault paths.
+- Not yet tested against a no-skill baseline in this repo.
 
 ## Removed plugins
 
 `feature-flow` (the `/ship` engineering-delivery workflow) was removed: `prd-workflow` + the superpowers plugin does the job better. Don't resurrect it.
+
+`strategic-research` was removed in Dec 2026 after a measured test: on two markets, a blind judge ranked its output last of three, behind a deep-research skill and behind the plain model with no skill, and it had the only claims that their cited sources did not support (one run per arm, so treat it as a strong hint, not proof). For research on a team's own evidence use `product-research`.
+
+`writing-review` was removed in Dec 2026 (owner: outdated; the trimmed version it would have needed was not worth keeping).
 
 ## Distribution
 
@@ -281,4 +268,4 @@ One skill and one agent, built in the `sales-call-analysis` shape. The idea: **a
 
 ## Ignored paths
 
-`.remember/` is Claude session state (logs, tmp). Never commit it. `.DS_Store` is also gitignored. `strategic-research/working/` holds local draft artifacts and should stay out of commits. `design-md-corpus/` (74 real `DESIGN.md` specs) is gitignored grounding data for the `design-system-master` plugin — it is not a plugin and must not be committed or shipped; the plugin distills it into `design-system-master/references/` + `references/exemplars/`. (The `designing-for-behaviour` plugin was similarly distilled from 6 behavioural-science books into its `references/`; that raw grounding was consumed during authoring and is not retained in the repo.)
+`.remember/` is Claude session state (logs, tmp). Never commit it. `.DS_Store` is also gitignored. `strategic-research/working/` holds local draft artifacts from the removed plugin; it stays ignored and out of commits. `design-md-corpus/` (74 real `DESIGN.md` specs) is gitignored grounding data for the `design-system-master` plugin — it is not a plugin and must not be committed or shipped; the plugin distills it into `design-system-master/references/` + `references/exemplars/`. (The `designing-for-behaviour` plugin was similarly distilled from 6 behavioural-science books into its `references/`; that raw grounding was consumed during authoring and is not retained in the repo.)
