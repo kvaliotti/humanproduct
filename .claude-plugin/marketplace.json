@@ -4,7 +4,7 @@
     "name": "Konstantin-Valiotti"
   },
   "metadata": {
-    "description": "Claude Code plugins for product work: PRDs, user and market research, sales-call analysis, positioning, PLG, analytics tracking, CRO, design systems, behavioural design, AI prototyping, and writing review."
+    "description": "Claude Code plugins for product work: PRDs, product and user research, sales-call analysis, positioning, PLG, analytics tracking, CRO, design systems, behavioural design, AI prototyping, and strategy document review."
   },
   "plugins": [
     {
@@ -78,6 +78,12 @@
       "source": "./user-story-review",
       "description": "User story reviewer: reads a PRD or backlog and returns a one-page triage — the few systemic issues that will sink the milestone, a verdict per story (ready / needs conversation / reframe / split / not a user story), and rewrites for the worst offenders. Judges whether a story is true and useful rather than whether it matches the template: catches feature requests wearing story clothes, generic actors, fake value, technical layers sliced as stories, and outcomes outside the team's control. Grounded in Fifty Quick Ideas to Improve Your User Stories. Run with /user-story-review.",
       "version": "0.2.0"
+    },
+    {
+      "name": "consulting-review",
+      "source": "./consulting-review",
+      "description": "Score a strategy document against the bar a CEO holds a top-tier strategy firm to: pyramid structure, so-what, hanging threads, numbers recomputed, and the strength of the strategy itself. Returns a verdict out of 100 with evidence per criterion, a red team, and ranked fixes with rewrites.",
+      "version": "0.1.0"
     }
   ]
 }

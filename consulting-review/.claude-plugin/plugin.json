@@ -1,0 +1,7 @@
+{
+  "name": "consulting-review",
+  "version": "0.1.0",
+  "description": "Score a strategy document against the bar a CEO holds a top-tier strategy firm to: pyramid structure, so-what, hanging threads, numbers recomputed, and the strength of the strategy itself. Returns a verdict out of 100 with evidence per criterion, a red team, and ranked fixes with rewrites.",
+  "author": { "name": "Konstantin Valiotti" },
+  "keywords": ["strategy", "consulting", "document-review", "minto", "pyramid-principle"]
+}
