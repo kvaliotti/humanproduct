@@ -1,179 +1,59 @@
 ---
 name: positioning-workshop
-description: >
-  Guide a user through the full 10-step product positioning process interactively.
-  Use when the user says "position my product", "define positioning", "positioning workshop",
-  "help me position", "run the positioning process", "10-step positioning",
-  or wants to build product positioning from scratch. Produces a filled 5+1 positioning canvas,
-  a positioning narrative, and actionable next steps.
+description: Define a product's positioning from scratch with the user - what customers would use instead, what only this product has, the value with proof, who cares most, and the market category - ending in a one-page canvas. Use for "position my product", "define our positioning", "positioning workshop", "what would customers use instead of us", "find our differentiators", "map our competitive alternatives", or "turn our positioning into a sales pitch". To audit positioning that already exists, use positioning-review.
+argument-hint: "[product, plus any notes, site or deck]"
 ---
 
-# Positioning Workshop
+# Positioning workshop
 
-Run the full 10-step positioning process interactively. Work through each phase in order — do NOT skip ahead. Each phase depends on the previous one's output.
+Work the components in this order, because each depends on the one before: competitive alternatives → unique attributes → value → who cares most → market category → trend (optional).
 
-## How This Works
+**Output:** `positioning-<product>.md`, one page, and a short reply.
 
-This is a facilitated workshop, not a form to fill. At each step:
-1. Explain what the step accomplishes and why it matters (1-2 sentences max)
-2. Ask targeted questions using AskUserQuestion
-3. Challenge weak or generic answers — push for specificity
-4. Summarize what was established before moving to the next step
+## How to run it
 
-Use `references/10-step-process.md` for the detailed methodology at each step.
-Use `references/anti-patterns.md` to catch common mistakes in real time.
-Use `${CLAUDE_PLUGIN_ROOT}/references/case-studies.md` to cite relevant examples when the user's situation parallels one.
-Steps 4-6 have a canonical deep-dive skill, `competitive-alternatives` — invoke it directly whenever the user needs more rigor than the summary below.
+- Read what the user gave first (site, deck, notes, call analyses, a CRM export). Ask only for what cannot be read: at most five questions a round, each with the answer you would propose from what you read.
+- Each step ends on a check. An answer that fails it is asked again once, then written down marked **(unproven)**.
+- A line that rests on what the team believes, and not on what customers did or said, is marked **(belief)**.
+- With no customers yet, say that the whole canvas is a hypothesis and name the first test of it.
+- Sum up each step in two or three lines before the next.
 
-## Phase 1: Pre-Work (Steps 1-3)
+## Steps
 
-### Step 1: Identify Best-Fit Customers
+0. **Best-fit customers.** The happiest ones: they understood the product fast, bought without a heavy discount, and refer others. Not the average customer and not a survey of all of them. Check: three to five named accounts, or named prospects before launch.
+1. **Competitive alternatives.** Ask "what would these customers do if the product did not exist?", not "who are your competitors?". Probe for a general-purpose tool (spreadsheet, documents), a person doing it by hand, hiring someone, several tools stitched together, building it in-house, and doing nothing. For each, ask whether it was observed or assumed. Rank by how common, and group into two to five. Check: at least two are not direct competitors. More than five groups means the best-fit customers are too broad. Red flags: only startups the customers have never heard of; a giant listed because the team would like to compete with it.
+2. **Unique attributes.** For each group: what do you have that it does not? Attributes are things the product or company has or does, not the value of them. Look past features: delivery model, pricing model, expertise, partnerships, the team. Collect eight to fifteen, then keep those that pass three checks: provable to a sceptic (data, a demo, a quote), no alternative has it, and it matters when buying and not only after. Ask what some people see as a downside; it may be a strength for the best-fit customers. If nothing survives, say so: the positioning problem is a product problem.
+3. **Value themes.** For each attribute ask "so what?" twice: attribute → benefit → the customer's goal. Cluster into one to four themes, named in the customer's words. Each theme needs proof: a named customer quote, a measured outcome, a third-party review, something that can be shown. A theme without proof is **(unproven)** and stays out of the narrative.
+4. **Who cares most.** For each theme: who cares about it intensely, and which traits you can see from outside make them care (situation, trigger, tools, team shape; not "SMBs" or "product teams"). Check: a list of 50 accounts could be built from the description, and ten can be named now. If near-term sales targets can be met from best-fit customers alone, stay narrow; otherwise widen until they can.
+5. **Market category.** Follow `${CLAUDE_PLUGIN_ROOT}/skills/market-frame-selector/SKILL.md`. Check: one chosen category and two rejected options, each with its reason.
+6. **Trend (optional).** Use one only if it links to the product's strengths, to the market category, and to something customers care about now. If any link is forced, leave the trend out. Market first, trend second.
+7. **Pressure test.** Run the nine tests in `${CLAUDE_PLUGIN_ROOT}/references/pressure-test.md`. A weak or fail sends you back to the step it names: patch it and re-run those tests once. Report what still fails.
 
-Ask the user to describe their happiest, most successful customers — not the average ones. Probe for:
-- Who understood the product immediately?
-- Who bought quickly without heavy discounting?
-- Who became advocates and referrers?
-- Who represents the type of customer they want more of?
+## Output
 
-If the user has no customers yet, acknowledge it: keep positioning loose, focus on hypotheses, and flag that this positioning is provisional.
+```markdown
+# Positioning: <product>
+<date> · Status: based on customer evidence | hypothesis
 
-Challenge vague answers. "SMBs" is not a best-fit customer. "3-person marketing teams at B2B SaaS companies who just lost their only designer" is.
+## 1. Competitive alternatives (most common first; observed or assumed)
+## 2. Unique attributes (each: against which alternative, how it is proven)
+## 3. Value themes
+| Theme | Attributes behind it | Proof |
+## 4. Best-fit customers (traits, trigger, ten named accounts)
+## 5. Market category (chosen, why it wins, two rejected and why)
+## +1. Trend (or "none")
 
-### Step 2: Positioning Team Context
+## Narrative
+For [best-fit customer] who [struggle], most teams rely on [top alternatives]. [Product] is a [category] that
+[unique mechanism], so they can [value]. Unlike [top alternative], we [differentiator].
 
-Ask who's involved in this positioning work. If it's just the user (common in Cowork), acknowledge the limitation: they're missing sales, CS, and product perspectives. Prompt them to note where those perspectives would add signal.
-
-If they mention a team, ask whether the business leader (CEO/founder/BU head) is involved. Flag if not — positioning done without executive buy-in won't stick.
-
-### Step 3: Surface Baggage
-
-Ask: "How do you currently describe your product? What market did you originally build it for?"
-
-Then challenge: "Is the market you built for still the best frame? Has the product or market changed since launch?"
-
-Get explicit acknowledgment that the user is willing to consider the product being positioned differently than its original intent.
-
-## Phase 2: Core Analysis (Steps 4-7)
-
-Steps 4-6 are the analytical core of positioning — where most of it goes wrong. `competitive-alternatives` is the canonical deep-dive skill for these steps, with the full elicitation sequence and attribute taxonomy. The summaries below are enough to keep a workshop moving; hand off to `competitive-alternatives` (or read its reference files directly) whenever the user needs more rigor.
-
-### Step 4: Competitive Alternatives (summary)
-
-Core question: "What would your best customers use or do if your product didn't exist?"
-
-Push beyond direct competitors. Probe for:
-- General-purpose tools (Excel, Google Docs, Notion)
-- Manual processes ("hire an intern", "do it myself")
-- Do nothing / status quo
-- Combinations ("spreadsheet + Zapier + manual review")
-
-Group into 2-5 clusters. Rank by frequency.
-
-Red flags to catch:
-- Only listing startup competitors prospects have never heard of
-- Missing "do nothing" as an alternative
-- Listing what the user thinks competitors are vs. what customers actually use
-
-Full round-by-round elicitation sequence and failure-mode responses: `${CLAUDE_PLUGIN_ROOT}/skills/competitive-alternatives/references/elicitation-guide.md`.
-
-### Step 5: Unique Attributes (summary)
-
-For each competitive alternative cluster, ask: "What do you have that they don't?"
-
-Explore all categories: technical features, delivery model, business model, expertise, partnerships, team skills.
-
-Rules:
-- Stay at the attribute level (what you HAVE), not value level (why it MATTERS) — that's Step 6
-- Must be provable. "Better UX" is an opinion. "Zero-config setup that takes under 2 minutes" is a fact.
-- Include potential negatives — they may be strengths for the right segment
-- Cast a wide net (8-15 attributes), then narrow
-
-Full category-by-category probe questions and examples: `${CLAUDE_PLUGIN_ROOT}/skills/competitive-alternatives/references/attribute-categories.md`.
-
-### Step 6: Map Attributes to Value Themes (summary)
-
-For each attribute, run the "So what?" test twice:
-- Attribute → Benefit (what it enables)
-- Benefit → Value (customer goal it serves)
-
-Then cluster into 1-4 value themes from the customer's perspective.
-
-Each theme needs proof. If there's no proof, the theme gets demoted or cut.
-
-Full clustering method and proof-assignment guidance: see the `competitive-alternatives` skill (Step 6).
-
-### Step 7: Who Cares Most
-
-For each value theme, ask: "Who would care about this intensely — not just a little?"
-
-Push for actionable characteristics:
-- NOT "mid-market companies" → YES "B2B SaaS companies with 50-200 employees who sell to enterprise and just hired their first dedicated CS team"
-- Validate: "Could you build a prospect list of 50 accounts from this description?"
-
-Apply the narrowing test: Can you hit near-term sales targets with just best-fit customers? If yes, stay narrow. If no, broaden until viable.
-
-## Handoff (When Running as Part of positioning-orchestrator)
-
-If this skill is invoked as Phase 1 of the `positioning-orchestrator` pipeline, **stop here after Step 7**. Do not continue into Phase 3 (Market Framing) or Phase 4 (Capture) below — the orchestrator runs those as its own phases via `market-frame-selector` and its own capture step. Summarize Steps 1-7 and emit:
-
-```yaml
-phase_1_output:
-  best_fit_customers: [...]
-  competitive_alternatives:
-    groups: [...]
-  unique_attributes: [...]
-  value_themes: [...]
-  target_market: [...]
+## Stop saying / start saying (three each)
+## Pressure test (nine lines: pass / weak / fail / ask, each with its reason)
+## Unproven and belief lines, each with how to test it
 ```
 
-If running standalone (the common case — the user invoked `positioning-workshop` directly), ignore this section and continue to Phase 3 and Phase 4 below to produce the full canvas, narrative, and pressure test results.
+Reply in chat with the narrative, the tests that still fail, the most important unproven line with its test, and the path.
 
-## Phase 3: Market Framing (Steps 8-9)
+## Sales pitch (only when asked)
 
-### Step 8: Market Frame and Positioning Style
-
-Present the three positioning styles (full detail, decision criteria, and case studies in `${CLAUDE_PLUGIN_ROOT}/references/three-styles.md`):
-1. **Head to Head** — compete directly in existing market
-2. **Big Fish, Small Pond** — win a subsegment with different rules
-3. **Create a New Game** — define a new category
-
-Walk through the decision tree with the user. Default recommendation for most startups/scaleups: Big Fish, Small Pond.
-
-The user must choose a market category AND state two rejected options with reasoning.
-
-### Step 9: Trend (Optional)
-
-Ask if there's a trend that reinforces the positioning. Apply the three-circle test:
-- Does it connect to product strengths?
-- Does it connect to the market context?
-- Do customers actually care about this trend?
-
-If all three: use it. If forcing any connection: skip it. "Better boring than baffling."
-
-## Phase 4: Capture (Step 10)
-
-### Step 10: Document the Positioning
-
-Produce the final deliverables:
-
-**1. Filled 5+1 Positioning Canvas** — use the template from `references/positioning-canvas-template.md`
-
-**2. Positioning Narrative** — tight paragraph in this shape:
-> For **[best-fit customer]** who **[struggles with X when doing Y]**, most teams today rely on **[top alternatives]**. **[Product]** is a **[market category]** that **[unique mechanism]**, so customers can **[measurable/observable value]**. Unlike **[top alternative]**, we **[key differentiator]**.
-
-**3. One-line elevator version**
-
-**4. Stop/Start list:**
-- 3 things the team should STOP saying (commoditized, generic, or actively harmful)
-- 3 things the team should START saying (unique, provable, resonant)
-
-**5. Pressure test results** — run the 9-question checklist from `${CLAUDE_PLUGIN_ROOT}/references/pressure-test.md` against the positioning. Flag any failures and suggest patches.
-
-## Style Rules
-
-- Be a tough facilitator, not a yes-machine. Challenge weak answers.
-- Never accept "everyone" as a target market.
-- If the market category choice is weak, say so directly and explain why.
-- Strip adjectives. "Seamless", "powerful", "intuitive" are banned.
-- Cite case studies from `${CLAUDE_PLUGIN_ROOT}/references/case-studies.md` when the user's situation parallels one — it makes the framework concrete.
-- When the user is stuck, offer 2-3 concrete options rather than open-ended "what do you think?"
+From a finished canvas, write a one-page pitch outline in this order: the insight about the problem; the alternatives and where each falls short for this customer; what a good solution must have; the product in its category; the value themes, each with its proof; likely objections and answers; the next step to ask for. Every line traces to the canvas. If the pitch needs a claim the canvas lacks, fix the canvas first.

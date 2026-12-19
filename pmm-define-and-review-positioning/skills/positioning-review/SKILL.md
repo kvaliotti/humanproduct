@@ -1,130 +1,53 @@
 ---
 name: positioning-review
-description: >
-  Audit and stress-test existing product positioning against the 5+1 positioning
-  framework. Use when the user says "review my positioning", "audit my positioning",
-  "stress-test my positioning", "evaluate my positioning", "is my positioning good",
-  "critique my positioning", "what's wrong with my positioning", "positioning health check",
-  or provides an existing positioning document and wants feedback, gap analysis, or a score.
+description: Audit existing positioning - a positioning doc, homepage, pitch deck or one-liner - and return a verdict, the top three fixes and nine test results on one page. Use for "review my positioning", "audit / stress-test / critique our positioning", "is our positioning any good", "what's wrong with our positioning", "why does our homepage sound like everyone else's". To build positioning from scratch, use positioning-workshop.
+argument-hint: "[positioning doc, URL, deck, or pasted text]"
 ---
 
-# Positioning Review
+# Positioning review
 
-Take existing positioning as input and run a structured audit. Diagnose weaknesses, score each component, and prescribe specific fixes.
+Find what is wrong with positioning that already exists, and say what to fix first.
 
-## Step 1: Collect the Positioning
+**Output:** one page in chat, and `positioning-review-<product>.md` if the user wants a file. No score.
 
-Ask the user for their current positioning. Accept any format:
-- A positioning document, canvas, or statement
-- A homepage or landing page URL
-- A pitch deck
-- A verbal description ("we're X for Y")
-- A filled 5+1 canvas
+## Steps
 
-If the user provides something partial (e.g., just a tagline), ask for whatever else they have. Work with what exists — don't demand perfection before starting.
+1. **Collect.** Take any form: a document, a canvas, a homepage URL, a deck, a sentence. Read the page or file yourself. If all you have is a tagline, ask once for whatever else exists, then review what there is.
+2. **Extract the components**: competitive alternatives, unique attributes, value themes with proof, target customers, market category, trend. For each, say whether it is **stated** (quote it), **implied** (say from what), or **missing**. A missing component is a finding: do not fill it with your own guess. Show the extraction in at most eight lines and carry on; the user can correct it.
+3. **Run the nine tests** in `${CLAUDE_PLUGIN_ROOT}/references/pressure-test.md`, and do each one for real:
+   - Substitution: name a real alternative and write the sentence with its name in it.
+   - Adjectives: quote the hype words you counted.
+   - Category: say what an outsider would expect from the category, and what the product actually is.
+   - Tests the document cannot answer (usually ten names, sixty seconds, same story) are marked **ask**, with the question.
+4. **Verdict.**
+   - **Pass:** no fail, at most two weak.
+   - **Major rework:** substitution or alternatives fails, or three or more tests fail. The core is missing, so patching the rest will not help.
+   - **Needs work:** everything in between.
 
-## Step 2: Extract the 5+1 Components
+   Tests marked ask do not count.
 
-Map whatever the user provided to the 5+1 framework. For each component, determine whether it's:
-- **Explicit** — clearly stated in the positioning
-- **Implicit** — can be inferred but not stated
-- **Missing** — not present and not inferable
+## Output
 
-Present the extraction as a filled canvas (using your best interpretation) and ask the user to confirm or correct before proceeding.
+```markdown
+**Verdict: Pass | Needs work | Major rework.** One sentence on why.
 
-## Step 3: Run the 9-Question Pressure Test
+## Top three fixes
+1. **<what is wrong>**: "<the quoted line>". What it costs if left. The fix, and the workshop step that produces it.
 
-Use `references/pressure-test-scoring.md` for the detailed rubric.
+## Tests
+| Test | Result | Evidence |
+(nine rows: pass / weak / fail / ask)
 
-For each of the 9 tests, score as:
+## Keep
+Up to three things that work and should survive the rewrite.
 
-| Score | Meaning |
-|-------|---------|
-| ✅ Pass | Positioning holds up on this dimension |
-| ⚠️ Weak | Partially meets criteria but has gaps |
-| ❌ Fail | Does not meet criteria — fix required |
+## Next step
+Major rework → run positioning-workshop. Needs work → fix the named components. Pass → the small edits listed.
+```
 
-Run these tests:
-1. **Substitution test** — Could a competitor swap in their name and the positioning still sound true?
-2. **10-names test** — Can you name 10 real accounts that fit the target?
-3. **Alternative test** — Are non-obvious alternatives (spreadsheets, humans, nothing) included?
-4. **Adjective test** — Count hype adjectives (seamless, powerful, intuitive). Target: zero.
-5. **Proof test** — Does every value theme cite specific, checkable proof?
-6. **Category test** — Does the market category trigger correct feature expectations?
-7. **Kill-the-tagline test** — Would a salesperson know what to say with just the canvas?
-8. **Sharpness test** — Can a new hire explain it in 60 seconds?
-9. **Cross-functional alignment test** — Would all teams tell the same story?
+## Rules
 
-## Step 4: Component-Level Diagnosis
-
-For each of the 5+1 components, assess quality:
-
-### Competitive Alternatives
-- Are they what CUSTOMERS would actually use (not what the company thinks competitors are)?
-- Are non-obvious alternatives included (Excel, manual, do nothing)?
-- Are they ranked by frequency?
-
-### Unique Attributes
-- Are they provable (facts, not opinions)?
-- Do they go beyond product features (delivery model, business model, expertise)?
-- Are they truly unique relative to the stated alternatives?
-
-### Value Themes
-- Is there a clear Feature → Benefit → Value chain?
-- Are themes clustered (1-4, not a laundry list)?
-- Does each theme have proof?
-
-### Target Market
-- Is it specific enough to build a prospect list?
-- Is it defined by actionable characteristics (not just demographics)?
-
-### Market Category
-- Does it trigger helpful assumptions?
-- Were alternatives considered and rejected with reasoning?
-- Is the positioning style (Head to Head / Big Fish Small Pond / New Category) appropriate for their situation?
-
-### Trends
-- If present: does it pass the three-circle test (strengths + market + customer relevance)?
-- If absent: is that the right call, or is there an obvious trend being missed?
-
-## Step 5: Deliver the Audit
-
-Output a structured report:
-
-**1. Overall Score** — Pass / Needs Work / Major Rework, with a 1-sentence summary:
-- **Pass:** no ❌, at most two ⚠️.
-- **Major Rework:** ❌ on test 1 (substitution) or test 3 (alternatives), or three or more ❌. The core of the positioning is missing, so patching other parts won't help.
-- **Needs Work:** everything in between.
-
-**2. Pressure Test Results Table**
-| Test | Score | Finding |
-|------|-------|---------|
-| 1. Substitution | ✅/⚠️/❌ | ... |
-| ... | ... | ... |
-
-Tests 2 (10 names), 8 (new hire in 60 seconds), and 9 (cross-team alignment) often can't be judged from a document. Mark them **❓ Ask** with the question to put to the user, and don't count them toward the overall score.
-
-**3. Component Scorecard**
-| Component | Quality | Key Issue |
-|-----------|---------|-----------|
-| Competitive Alternatives | Strong/Weak/Missing | ... |
-| ... | ... | ... |
-
-**4. Top 3 Fixes** — Prioritized by impact. For each:
-- What's wrong (specific)
-- Why it matters (consequence of leaving it)
-- How to fix it (concrete action, referencing the relevant step in the 10-step process)
-
-**5. What's Working** — Acknowledge strengths. Don't make it all negative.
-
-**6. Recommended Next Step** — Either:
-- "Run the full positioning workshop to rebuild from scratch" (if Major Rework)
-- "Fix these 2-3 specific components" (if Needs Work)
-- "Minor polish — here are tweaks" (if Pass with notes)
-
-## Style Rules
-
-- Be direct. "This positioning is generic" is more useful than "there might be opportunities for improvement."
-- Always provide evidence for scores. "Fails the substitution test because [competitor X] could use this same language" is useful. "Fails" alone is not.
-- Don't just diagnose — prescribe. Every identified problem gets a specific fix.
-- Reference case studies from `${CLAUDE_PLUGIN_ROOT}/references/case-studies.md` when a relevant example exists.
+- Every result carries its evidence: a quote, a count, or the competitor the line would also fit. A bare "fails" is not a finding.
+- Say it plainly: "a competitor could run this page unchanged" is more useful than "there may be room to sharpen".
+- Three fixes, ranked by what they unblock. Alternatives and attributes come before category, and category before wording.
+- If the review needs facts the document cannot give (who the best customers are, what they used before), ask at most five questions, each with your guess.

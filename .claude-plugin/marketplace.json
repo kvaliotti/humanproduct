@@ -16,8 +16,8 @@
     {
       "name": "pmm-define-and-review-positioning",
       "source": "./pmm-define-and-review-positioning",
-      "description": "Product positioning toolkit: guided 10-step workshop, positioning review/audit, competitive alternatives deep dive, market frame selection, and sales story builder. Run end-to-end with positioning-orchestrator or invoke any skill standalone.",
-      "version": "0.2.1"
+      "description": "Product positioning in three skills: a workshop that builds a one-page positioning canvas from what customers would use instead, a one-page review of existing positioning against nine tests, and a market category chooser (head to head, subsegment, or new category).",
+      "version": "1.0.0"
     },
     {
       "name": "product-research",
