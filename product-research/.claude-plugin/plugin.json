@@ -1,0 +1,7 @@
+{
+  "name": "product-research",
+  "version": "0.1.0",
+  "description": "Research a product question from the evidence a team already holds (CRM, calls, tickets, wiki, analytics, chat, interviews, the codebase) plus the web, and deliver a verified, cited report tied to a decision.",
+  "author": { "name": "Konstantin Valiotti" },
+  "keywords": ["product-research", "discovery", "evidence", "product-strategy", "voice-of-customer"]
+}

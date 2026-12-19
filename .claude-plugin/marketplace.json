@@ -26,6 +26,12 @@
       "version": "0.2.1"
     },
     {
+      "name": "product-research",
+      "source": "./product-research",
+      "description": "Research a product question from the evidence a team already holds (CRM, call recordings, support tickets, wiki, analytics, chat, interview notes, the codebase) plus the web. Questions and hypotheses are agreed first; one sub-agent per source gathers and analyses; a fresh verifier re-opens source records before the final cited report.",
+      "version": "0.1.0"
+    },
+    {
       "name": "user-research",
       "source": "./user-research",
       "description": "Plan user interviews, analyze each participant's transcript with one sub-agent per participant (what they actually did, pains, goals, barriers, each with verbatim quotes), then synthesize answers to your research questions across participants.",

@@ -27,6 +27,10 @@ user-research/                    # plugin — three skills + one agent (modelle
   .claude-plugin/plugin.json
   skills/<skill-name>/SKILL.md    # plan-research, analyze-interviews, synthesize-research
   agents/interview-analyst.md     # one per participant, spawned by analyze-interviews
+product-research/                 # plugin — one skill; evidence research across a team's own systems + the web
+  .claude-plugin/plugin.json
+  skills/product-research/SKILL.md
+  skills/product-research/references/   # templates, source-playbooks, source-map-template, writing-rules (per-skill: the folder must work when copied alone)
 sales-call-analysis/              # plugin — two skills + one agent; the reference for "simple"
   .claude-plugin/plugin.json
   skills/<skill-name>/SKILL.md    # analyze-sales-call, aggregate-call-analyses
@@ -153,6 +157,18 @@ Three skills and one agent, deliberately built in the same shape as `sales-call-
 3. `synthesize-research` — one sub-agent per dimension (pains, goals, barriers, workarounds) builds theme → finding tables with participants, quotes, and counts (count = participants, not quotes), then the skill writes answers to the plan's research questions and marks each assumption confirmed / killed / open: `research/YYYY-MM-DD-synthesis.md`.
 
 Contract: the `research/` folder layout and the analysis section numbers (synthesize-research maps dimensions to them). Change one, change the other.
+
+## product-research architecture
+
+One skill that runs a study in phases: sources → frame → plan → gather → analyse → draft → verify → improve → close. Each phase writes files to `research/<topic-slug>-<YYYY-MM-DD>/` in the user's repo. A company-neutral port (Dec 2026) of a skill written for one company's systems. **Not yet tested against a no-skill baseline**; change it on observed failures.
+
+- **The brief is confirmed before anything is gathered.** Research questions and falsifiable hypotheses are agreed with the user in rounds of at most five questions, each with a suggested answer.
+- **Analyse before summarising.** One sub-agent per source writes an analysis per item or small batch (counts, verbatim quotes, facts), then a summary built from those files. Every claim traces report → analysis file → source record, and counts are accounts, not mentions.
+- **A fresh verifier re-opens source records** (at least 10 quotes and 10 numbers), and an improver fixes what it finds. Keep the verifier independent: it gets file paths, not conclusions.
+- **Company knowledge lives in the user's repo, never in the skill.** `research/source-map.md` (built from `references/source-map-template.md`) holds the team's systems, IDs and sensitive list. Playbooks are by kind of source (CRM, call recordings, tickets, wiki, analytics, chat, files, interview notes, codebase, web), with no vendor names. Don't add company names, IDs, links or vendor-specific playbooks to the plugin.
+- References are **per-skill** with relative paths, so `skills/product-research/` also works when copied into another repo's `.claude/skills/`. Don't switch them to `${CLAUDE_PLUGIN_ROOT}`.
+- High / medium / low confidence labels each carry a stated reason; there is no numeric score.
+- Neighbours: `user-research` plans and analyses new interviews; `sales-call-analysis` handles one batch of call transcripts. This skill gathers across sources for a decision.
 
 ## sales-call-analysis architecture
 

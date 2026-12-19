@@ -9,6 +9,7 @@ A Claude Code plugin marketplace for product work — turning messy input into e
 | Define what to build | [prd-workflow](#prd-workflow) | Draft a PRD from messy input, find its gaps, ground it in real user situations |
 |  | [user-story-review](#user-story-review) | One-page triage of a PRD's user stories |
 | Research users and markets | [strategic-research](#strategic-research) | Market research ending in a one-page recommendation |
+|  | [product-research](#product-research) | A cited report on a product question, from the evidence your team already holds |
 |  | [user-research](#user-research) | Plan interviews, analyze each participant, synthesize answers |
 |  | [sales-call-analysis](#sales-call-analysis) | Pains, objections, and decision criteria from sales calls, with quotes |
 | Position and grow | [pmm-define-and-review-positioning](#pmm-define-and-review-positioning) | Define or audit positioning (5+1 framework) and build the sales story |
@@ -34,6 +35,7 @@ Then install the plugins you want:
 /plugin install prd-workflow@human-led
 /plugin install user-story-review@human-led
 /plugin install strategic-research@human-led
+/plugin install product-research@human-led
 /plugin install user-research@human-led
 /plugin install sales-call-analysis@human-led
 /plugin install pmm-define-and-review-positioning@human-led
@@ -94,6 +96,15 @@ Run the whole pipeline with `/strategic-research <product, category, or industry
 5. **strategic-synthesis-report** — one page: where to play, how to win, risks, next steps
 
 See [strategic-research/README.md](./strategic-research/README.md) for details.
+
+### product-research
+
+Research a product question (demand for a feature, a segment, pricing, churn, a competitor) from the evidence your team already holds, plus the web. Every claim traces to a source record.
+
+One skill:
+- **product-research** — agrees the decision, research questions and hypotheses with you; one sub-agent per source (CRM, calls, tickets, wiki, analytics, chat, interview notes, codebase, web) gathers and analyses; a fresh verifier re-opens source records before the final report
+
+See [product-research/README.md](./product-research/README.md) for details.
 
 ### user-research
 
