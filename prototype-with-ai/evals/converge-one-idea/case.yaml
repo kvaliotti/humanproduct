@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: converge-one-idea
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  The user knows the idea and gives full context. The agent builds one prototype inside the codebase
+  from the design system, looks at it rendered (or says plainly that it could not), names anything
+  that is not an existing component as a proposal, invents no product facts, ends the pass with what
+  it cut, records the session, and reports briefly with what is done, not done and the user's.

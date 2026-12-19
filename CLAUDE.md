@@ -54,6 +54,12 @@ designing-for-behaviour/          # plugin — orchestrator skill + FOUR analyst
   skills/designing-for-behaviour/SKILL.md   # orchestrator + /designing-for-behaviour entry point
   agents/<lens>-analyst.md        # behavioural-loop / cognitive-ease / capability-results / control-autonomy (read-only inspection)
   references/                     # plugin-root shared refs (foundations, 4 lens-*.md, ethics, coherence-and-anti-bloat, report-template)
+prototype-with-ai/                # plugin — one entry skill + seven user-invoked stage/method skills; no agents, no hooks
+  .claude-plugin/plugin.json
+  skills/prototype/SKILL.md       # the only model-invoked skill: session, basics, brief, decisions, reply contract
+  skills/<stage>/SKILL.md         # diverge, converge, evaluate, polish, removal-pass, image-remix, distill-references
+  references/prototyping-rules.md # the one shared file: per-pass checks, AI design tells, sub-agent return format
+  evals/                          # four cases on a scaffolded product (fixture-app.sh); results/ is ignored
 user-story-review/                # plugin — one skill; user-story reviewer with a hard one-page output budget
   .claude-plugin/plugin.json
   skills/user-story-review/SKILL.md
@@ -204,6 +210,25 @@ Pipeline (`skills/designing-for-behaviour/SKILL.md`): intake (once, shared) → 
 - **Plugin-root refs** shared by skill and agents: `foundations.md` (defs, intake, internal rating scale, lens carve-up, analyst protocol), `lens-{behavioural-loop,cognitive-ease,capability-results,control-autonomy}.md`, `ethics-and-dark-patterns.md`, `coherence-and-anti-bloat.md`, `report-template.md`.
 - **The anti-bloat coherence review is the load-bearing idea** (`coherence-and-anti-bloat.md`): turns four lenses of additive recommendations into the smallest set, enforces an archetype-calibrated complexity budget, prefers embedding over adding, runs a subtraction pass. Keep it and the N/A discipline intact.
 - **Anchors + ethics by contract.** Every gap/rec carries a concrete anchor (screen/flow/`file:line`/quoted copy/PRD section); the ethics gate reframes or cuts manipulative recommendations, and autonomy wins conflicts.
+
+## prototype-with-ai architecture
+
+A prototyping **session** with stages, built from the blog post "How to create prototypes with AI that go beyond superficial forms and flows". One model-invoked skill, `prototype`, carries everything that holds for the whole session; each stage or method is a short user-invoked skill (`disable-model-invocation: true`) that `prototype` also reads by path when the session reaches it. Only one description is always loaded.
+
+- `prototype`: opens or resumes the session (`SESSION.md` beside the prototype: what the user wants, stages, brief, facts, decisions, left out on purpose, proposals, versions), checks the basics, collects the brief with at most five numbered questions that each carry a recommended answer, and sets the reply contract (outcome first; Done / Not done / Yours; 200 words).
+- Stages: `diverge` (lens + premise + ban per direction, a baseline direction, one gate before the spend), `converge` (the user picks; a merge is shown beside the winner), `evaluate` (task walker, house designer, context fit, lenses the user names; fresh agents each round, each with its own scoring; findings ruled on), `polish` (fix by rule), `removal-pass` (only removes). Methods: `image-remix`, `distill-references`.
+- `references/prototyping-rules.md` is what every building or reviewing agent ends a pass on: seen, system, facts, tells, goal, cuts, version. It also holds the Scores rules that `evaluate`, `polish` and `converge` point to.
+
+Load-bearing ideas, each from an observed failure (baseline runs on the eval fixture and on real product repos, plus the owner's mined sessions):
+
+- **The agent asks for product decisions; it does not make them.** Without the plugin a thin request gets built at once on the agent's own idea. Direction picks wait for the user even under "go".
+- **A basic that fails becomes a proposed action with its effects and a yes/no.** Nothing is fixed silently.
+- **New components are reported as proposals, not blocked.** The design system wins over the tells list.
+- **Scores are an indicator of direction, written by the evaluator.** Owner ruling, 2026-12-19: "The numbers are simply indicators if it moves in the right direction (eval direction) or not… the persona doing evaluation first defines the scoring (it will be prototype-specific, not universal or pre-scripted, each time), then uses its own scoring to evaluate." So each evaluator writes its own scoring for this prototype, it is saved beside the prototype and kept fixed, and one judge scores the new version and the one before it. This is the one exception to the quality bar's "no invented scores". Still out: a target ("iterate until 90"), a scoring rubric shipped with the plugin, and letting a number overrule a finding or the user's ruling.
+- **The mindset section of the post is mechanics, not text.** Nothing lectures the user; the rules are who decides what, and that "done" means each situation in the brief works.
+- **Short replies.** If an edit makes replies longer, it is a regression.
+
+Don't add agents, hooks, scripts, a persona library or a rubric file without a failure observed in a run. The October plan with eleven skills, seven agents and eight scripts was deliberately not built.
 
 ## user-story-review architecture
 

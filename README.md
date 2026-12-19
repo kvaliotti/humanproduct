@@ -17,6 +17,7 @@ A Claude Code plugin marketplace for product work — turning messy input into e
 |  | [event-tracking](#event-tracking) | Analytics tracking plans: use cases, event specs, and audits |
 | Design | [design-system-master](#design-system-master) | Review, optimise, or create a design system as a DESIGN.md |
 |  | [designing-for-behaviour](#designing-for-behaviour) | How well a product drives behaviour and engagement, with fixes |
+|  | [prototype-with-ai](#prototype-with-ai) | Prototyping sessions: diverge, converge, evaluate, polish, cut |
 | Write | [writing-review](#writing-review) | Five parallel reviewers find defects in a draft; one merged review |
 
 ## Install
@@ -41,6 +42,7 @@ Then install the plugins you want:
 /plugin install event-tracking@human-led
 /plugin install design-system-master@human-led
 /plugin install designing-for-behaviour@human-led
+/plugin install prototype-with-ai@human-led
 /plugin install writing-review@human-led
 ```
 
@@ -188,6 +190,23 @@ An orchestrator skill driving four read-only analyst agents in parallel:
 - **control-autonomy-analyst** — what the user is trying to control, plus the anti-manipulation backbone (Perceptual Control Theory)
 
 Six books collapse into four de-duplicated lenses, then an **anti-bloat coherence review** turns four lenses' worth of additive suggestions into the smallest integrated set — with an explicit "deliberately NOT adding" list. Two-page report, no score. Run with `/designing-for-behaviour`.
+
+### prototype-with-ai
+
+Product design prototyping run as a session with stages, in your codebase and design system. You choose what you want out of the session; the agent asks for the decisions that are yours, tracks progress in a `SESSION.md`, and ends every pass on the same checks: seen in a browser, built from your design system, new components named as proposals, no invented product facts, no AI design tells, and a list of what it cut.
+
+```
+/prototype-with-ai:prototype <what to prototype>   # start or continue a session
+/prototype-with-ai:diverge                         # 3–5 different directions
+/prototype-with-ai:converge                        # one version to take forward
+/prototype-with-ai:evaluate                        # fresh agents review and score it
+/prototype-with-ai:polish                          # rough edges, fixed by rule
+/prototype-with-ai:removal-pass                    # a pass that only removes
+/prototype-with-ai:image-remix                     # off a plateau via an image model
+/prototype-with-ai:distill-references              # start from a product that gets it right
+```
+
+See [prototype-with-ai/README.md](./prototype-with-ai/README.md) for details.
 
 ## Write
 

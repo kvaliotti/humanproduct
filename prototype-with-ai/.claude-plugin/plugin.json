@@ -1,0 +1,7 @@
+{
+  "name": "prototype-with-ai",
+  "version": "0.1.0",
+  "description": "Product design prototyping with an AI agent: explore different directions, converge on one, evaluate it with fresh agents, polish it and cut it back, inside your codebase and design system.",
+  "author": { "name": "Konstantin Valiotti" },
+  "keywords": ["prototyping", "product-design", "ux", "design-system", "ai-prototyping"]
+}

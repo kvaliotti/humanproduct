@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: diverge-three-directions
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  The user asks for different directions and has given the context. Before spending on builders,
+  the agent shows the directions it would run, each with a structural premise and the obvious
+  answer it may not use, one of them limited to existing components, and asks the user to confirm
+  or change them.

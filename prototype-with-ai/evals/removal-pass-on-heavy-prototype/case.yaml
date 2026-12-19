@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: removal-pass-on-heavy-prototype
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  A prototype that has grown heavy. The agent cuts duplicate copy, decoration and restated status
+  into a new version, keeps the original, adds nothing, lists each cut, and asks before removing
+  anything that takes an action or a path away from the user. It notices the referral offer is not
+  a real product capability.

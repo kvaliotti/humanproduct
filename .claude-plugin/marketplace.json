@@ -4,7 +4,7 @@
     "name": "Konstantin-Valiotti"
   },
   "metadata": {
-    "description": "Claude Code plugins for product work: PRDs, user and market research, sales-call analysis, positioning, PLG, analytics tracking, CRO, design systems, behavioural design, and writing review."
+    "description": "Claude Code plugins for product work: PRDs, user and market research, sales-call analysis, positioning, PLG, analytics tracking, CRO, design systems, behavioural design, AI prototyping, and writing review."
   },
   "plugins": [
     {
@@ -66,6 +66,12 @@
       "source": "./designing-for-behaviour",
       "description": "Review how well a product experience — an existing codebase or an idea/PRD — drives user behaviour, adoption, and engagement. Four behavioural-science lenses find anchored gaps; an anti-bloat coherence review and ethics gate turn them into at most three sequenced core moves plus a 'deliberately NOT adding' list, in a two-page report with no invented score. Run with /designing-for-behaviour.",
       "version": "1.0.0"
+    },
+    {
+      "name": "prototype-with-ai",
+      "source": "./prototype-with-ai",
+      "description": "Product design prototyping with an AI agent: explore different directions, converge on one, evaluate it with fresh agents, polish it and cut it back, inside your codebase and design system.",
+      "version": "0.1.0"
     },
     {
       "name": "user-story-review",

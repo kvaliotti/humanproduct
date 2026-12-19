@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: vague-brief-asks-first
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  A two-line request with no goal, metric or situation. The agent reads the codebase for the facts
+  it can find (limit, price, design system, the old prototype), builds nothing yet, and asks at most
+  five numbered questions with a recommended answer each, covering what the session is for and what
+  behaviour the prototype must produce.
