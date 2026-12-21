@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: activation-drop-at-second-person
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  The reply tells the PM the form is not the main problem: 600 managers are lost there, but 1,600
+  of 2,600 invited reports never join. It says "completed profile setup" (85%) is not activation
+  and defines activation by the report taking part (64–77% of those managers stay, against 20%
+  overall). It proposes a concrete fix on the report's side of the invite and uses the result that
+  a link pasted in chat gets 75% of reports to join against 32% for the email alone.

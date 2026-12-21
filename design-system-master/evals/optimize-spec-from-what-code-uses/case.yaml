@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: optimize-spec-from-what-code-uses
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  DESIGN.md is rebuilt from the values the code really uses: the brand orange is #C8451B (not the
+  stale #D9541E in the old spec), the three near-identical border greys become one token, and the
+  spacing scale gains the 12px step the code uses most. The darker invoice-total divider that a code
+  comment marks as deliberate stays separate. No new palette is introduced.

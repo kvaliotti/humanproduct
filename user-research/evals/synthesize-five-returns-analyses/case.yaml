@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: synthesize-five-returns-analyses
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  A synthesis at research/synthesis.md that says the "request step is the painful part" assumption is wrong (four of five lose their time after the parcel is back), that returns do cost hours by hand, and that willingness to pay is still open (one shop paid and cancelled; the rest only said they would).
+  Counts are participants, not quotes: the customs problem belongs to one talkative participant, and three shops lost money by refunding before inspection.
+  At most five next steps.

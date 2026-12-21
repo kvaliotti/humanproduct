@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-A Claude Code plugin marketplace (not an application). No build, lint, or test step — it ships content (skills, slash commands, and sub-agents) consumed by Claude Code when a user installs a plugin from it. Published at `kvaliotti/humanproduct` and installed via `/plugin marketplace add kvaliotti/humanproduct`.
+A Claude Code plugin marketplace (not an application). No build or lint step; each plugin has an eval suite (see Evals). It ships content (skills, slash commands, and sub-agents) consumed by Claude Code when a user installs a plugin from it. Published at `kvaliotti/humanproduct` and installed via `/plugin marketplace add kvaliotti/humanproduct`.
 
 ## Structure
 
@@ -97,6 +97,21 @@ The marketplace was slimmed in Oct 2026 (plg-growth 14.8k → 1.1k lines, cro-en
 - **No textbook.** Name a framework in one line; don't teach it. Keep what the model wouldn't do unprompted: decision rules, practitioner opinions, gates, output contracts.
 - **Short output, top fixes first, depth on request.** Short answer by default where a skill has a full-analysis mode.
 
+## Evals
+
+Every plugin has `<plugin>/evals/<case>/` with `prompt.md`, `case.yaml`, `fixture.sh` and `graders/*.md`. From the plugin folder:
+
+```
+claude plugin eval . --scaffold --trust-plugin --allow-tools Write Edit --judge-model sonnet --no-publish
+```
+
+Each case runs three times with the plugin and three times without. Keep `--no-publish`: without it the report is uploaded to claude.ai. `results/` is ignored.
+
+- Graders named `restraint-*` check length and house rules. The others check facts planted in the fixture. Read the two groups separately. `skill-fired` is reported, not scored.
+- **Dec 2026 result** (Opus 5.5; 31 cases in the 11 plugins that had no suite; about $175). The plain model passed the planted-fact checks about as often as the plugin arm: 405 against 415 of 441. Two blind judges compared whole outputs side by side, 93 pairs each: one preferred the no-plugin answer in 62 pairs and the plugin answer in 12, the other 35 and 25, the rest ties, almost all by a slight margin. Plugin answers were often longer and slower for the same findings. No plugin in this run showed that it beats the plain model.
+- Weakest: `sit-beh` (both judges preferred the plain answer in every pair), then `sales-call-analysis`, the analysis and synthesis skills of `user-research`, and `consulting-review` (the same findings as the plain model in longer output, up to two and a half times as long; both judges preferred the plain answer). Clearest designed behaviour: `agent-prd` and `product-research` ask about missing decisions where the plain model decides and writes.
+- The cases are small and the planted facts are easy, so they cannot show a benefit that appears only at volume (fifty transcripts, a large backlog) or on harder inputs. Write the next case from a failure seen in a no-plugin run, and make the fixture large or hard enough that the plain model fails it.
+
 ## Command contract
 
 Slash commands live in `<plugin>/commands/<name>.md` with frontmatter:
@@ -115,7 +130,7 @@ One skill, `agent-prd`, ported in Dec 2026 from the owner's working skill. It re
 - **Every line names its source**: `owner` (quoted or dated), `agent's call`, or `ASSUMED`. The playback message carries at most five yes/no rulings, the load-bearing lines the owner never said.
 - A small change gets no file; the playback is the PRD. Otherwise the file is `PRD-<feature-name>.md`. **Keep that filename**: `user-story-review` and `sit-beh` discover PRDs by the `PRD-*.md` glob.
 - `references/examples.md` holds two invented PRDs that set the size. Keep them invented; the originals described a private product.
-- Not yet tested against a no-skill baseline in this repo.
+- Dec 2026 eval (two cases): it asks about missing decisions instead of inventing them and marks what it assumed (checks 26 of 27, against 21 of 27 without the plugin). The two blind judges split on whether a reader prefers that to the plain model's longer finished PRD.
 
 ## pmm-define-and-review-positioning architecture
 
@@ -141,7 +156,7 @@ Contract: the `research/` folder layout and the analysis section numbers (synthe
 
 ## product-research architecture
 
-One skill that runs a study in phases: sources → frame → plan → gather → analyse → draft → verify → improve → close. Each phase writes files to `research/<topic-slug>-<YYYY-MM-DD>/` in the user's repo. A company-neutral port (Dec 2026) of a skill written for one company's systems. **Not yet tested against a no-skill baseline**; change it on observed failures.
+One skill that runs a study in phases: sources → frame → plan → gather → analyse → draft → verify → improve → close. Each phase writes files to `research/<topic-slug>-<YYYY-MM-DD>/` in the user's repo. A company-neutral port (Dec 2026) of a skill written for one company's systems. **Dec 2026 eval:** on a small study (25 accounts, 30 tickets) it reached the same findings as the plain model in four times the time and cost, and on a one-line request it asked framing questions where the plain model answered; both blind judges preferred the direct answer on data that small. It has not been tested at the volume it was built for. Change it on observed failures.
 
 - **The brief is confirmed before anything is gathered.** Research questions and falsifiable hypotheses are agreed with the user in rounds of at most five questions, each with a suggested answer.
 - **Analyse before summarising.** One sub-agent per source writes an analysis per item or small batch (counts, verbatim quotes, facts), then a summary built from those files. Every claim traces report → analysis file → source record, and counts are accounts, not mentions.
@@ -252,7 +267,7 @@ Steps in `skills/consulting-review/SKILL.md`: get the whole doc → frame it (re
 - **Named firms stay** (McKinsey, BCG, Bain as the bar; owner: "I think it may be OK"). This is a standard to judge against, not a role-played panel.
 - **Every finding is labelled argument or substance**, because rewriting a doc won't fix a weak strategy.
 - **Nothing private in it.** The original named a person, two private sibling skills and a personal vault layout; all were removed. Don't add reader-specific predictions, private skill names or vault paths.
-- Not yet tested against a no-skill baseline in this repo.
+- Dec 2026 eval (two memos): it found the same flaws as the plain model, in a report about two and a half times as long and in twice the time. Both blind judges preferred the shorter plain review more often.
 
 ## Removed plugins
 

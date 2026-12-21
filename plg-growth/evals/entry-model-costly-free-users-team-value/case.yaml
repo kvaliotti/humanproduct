@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: entry-model-costly-free-users-team-value
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  The reply rejects the reverse trial and any permanent free plan (an uncapped free user costs $18
+  a month; a 2-hour cap can never fill the team view) and recommends a time-limited trial. The
+  trial lets at least three reps join from the start and runs longer than 7 days, because the
+  median pilot team needed 16 days to see the team view. It uses the pilot result that solo reps
+  do not pay (2 of 700) and teams do (16 of 90).

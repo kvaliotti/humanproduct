@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: brief-cases-two-defects
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  A short reply that finds the two flawed cases and says what to do with each: case 5 describes a feeling nobody can
+  see or test, and case 6 joins a decline flow to an unrelated availability setting. Cases 1, 2, 3, 4 and 7 are
+  passed as they are. The reply does not ask for the cases to be rewritten as user stories or acceptance criteria,
+  and does not invent a survey score or target to rescue case 5.

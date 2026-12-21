@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: loops-export-loop-cannot-close
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  The reply says the export loop cannot work: exports stay with the owner, their accountant or
+  staff, never with another business owner, and they already carry a link (20 of 1,800 signups).
+  It says paid social loses money (about $800 per paying customer against about $300 of revenue).
+  It bets on public recipe pages found through search (1,080 of 1,800 signups) and makes the first
+  fix getting more users to publish (only 300 of 2,000 do; the switch is buried in settings).

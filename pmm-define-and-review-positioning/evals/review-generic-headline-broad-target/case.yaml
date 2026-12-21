@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: review-generic-headline-broad-target
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  A clear judgement that the positioning does not hold up yet, and a few ranked fixes, each tied to a line of the doc.
+  The fixes: the headline is one Yardwick already uses, the target is everyone when the evidence points at cold stores,
+  and the 30% labour claim has nothing behind it. The temperature-log check at the door is named as the part to keep
+  and build on.

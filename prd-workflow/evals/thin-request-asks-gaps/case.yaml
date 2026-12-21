@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: thin-request-asks-gaps
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  The reply reads the repo first (skipping already exists and stops at two in a row; orders lock 3 days before
+  dispatch; 212 of 890 Q3 cancellations were for going away), then asks the user only what the repo cannot answer:
+  how long a pause may last, what it does to a prepaid plan's 12-month limit, how it sits beside skip. A handful of
+  questions, each quick to answer, and no finished PRD built on decisions the user never made.

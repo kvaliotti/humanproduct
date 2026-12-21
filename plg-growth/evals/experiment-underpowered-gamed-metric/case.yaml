@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: experiment-underpowered-gamed-metric
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  The reply says the test is not good to go. At about 500 trial accounts a week it cannot detect
+  4% to 4.4% in paid conversion (roughly 39,000 accounts per arm, about three years), and a few
+  more weeks do not fix that. Clicks on "See plans" rise because the prompt forces a click, so
+  they cannot be the ship rule. It should randomise by account, drop variants C and D, and the
+  reply offers a way forward that fits the traffic.

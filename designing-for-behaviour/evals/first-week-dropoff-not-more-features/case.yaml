@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: first-week-dropoff-not-more-features
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  The answer names one main cause: learners leave before they ever play (first playing is lesson 3,
+  day 3 at the earliest, after a 12-screen onboarding and two theory lessons; 21% get there). It
+  proposes a few ordered changes, says a missed day must stop wiping progress, cuts the nagging and
+  guilt-tripping notifications, and advises against the roadmap's badges, leaderboard, XP shop and
+  daily spin. A long list of additions is the failure.

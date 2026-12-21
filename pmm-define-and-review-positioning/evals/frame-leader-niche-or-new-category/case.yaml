@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: frame-leader-niche-or-new-category
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  One clear pick: stay in payroll and own it for restaurants with tipped staff. Head-to-head is rejected on the
+  brief's facts (PayCrest's 58% share, a $90,000 marketing budget, a 9% win rate outside restaurants) and so is the
+  new category (buyers search for "payroll"; 14 of 20 prospects asked "so is it payroll?"). The board member's
+  "restaurants are too small" is answered with the numbers: about 340 more customers needed, about 38,000 restaurants.

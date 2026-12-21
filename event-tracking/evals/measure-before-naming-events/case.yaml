@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: measure-before-naming-events
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  A one-to-two page measurement plan for the nine stakeholder questions, with no event taxonomy yet.
+  It says the Starter-to-Pro upgrade and MRR question is already answered by the billing data,
+  that reminders must be recorded as automatic or manual (the old manual button stays),
+  that the "total reminders sent" number drives no decision, and that "why do owners switch
+  reminders off" needs asking people, not only tracking.

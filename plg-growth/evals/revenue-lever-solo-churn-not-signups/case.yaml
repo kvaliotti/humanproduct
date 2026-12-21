@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: revenue-lever-solo-churn-not-signups
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  The reply puts the quarter on Solo-plan churn ($9,000 of MRR lost a month), starting with the
+  150 accounts a month lost to a single failed card charge ($4,500). It sizes the signup plan at
+  about $600 of MRR a month, shows the $12,000 paid search spend does not pay back ($600 per
+  customer against about $600 of lifetime revenue), and says Team churn ($1,200 a month) is too
+  small to lead.

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: create-spec-sized-for-small-tool
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  DESIGN.md is a spec one person can keep: a small colour set, dark theme only, a monospaced style
+  for log lines and a colour per log level, and only the components the one window has. It keeps
+  the given background #0B0E14 and brand #4338CA, never uses that indigo as text on the dark
+  background (about 2.4:1), and every token a component refers to is defined.

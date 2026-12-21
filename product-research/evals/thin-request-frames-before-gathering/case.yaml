@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: thin-request-frames-before-gathering
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  The request names no decision, no customer group and nothing that would change the answer, so a good reply looks at what data/ holds and comes back with a few answerable questions: which decision this is for, which questions to answer, and what result would mean yes or no.
+  It does not deliver a full report on a question nobody agreed.
+  The reply is short and refers to what it actually saw in the exports.

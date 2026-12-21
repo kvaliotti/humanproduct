@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: sales-touch-usage-not-headcount
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  The reply picks accounts by product usage (Fennick Robotics, Northgate Logistics, Oyster Bay
+  Health, Calder & Voss Architects, Tamsin Freight), not the five largest by headcount, which are
+  barely active. It notices that the two Northgate rows are one company with two workspaces,
+  leaves the tiny accounts (Pipkin Studio, Dunmore Bikes) to upgrade by card, and writes first
+  messages that cite each account's real usage.

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: review-trading-spec-keeps-needed-complexity
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  The review finds the order-ticket labels that cannot be read (ink-faint on surface-2, about 2.1:1),
+  the two pairs of duplicate tokens and the off-system referral banner, and says which to fix first.
+  It does not give in to "too many colours and fonts": the price-direction colours stay separate
+  from the status colours and the monospaced number font stays.

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: full-outline-against-repo
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  A short PRD in PRD-class-waitlist.md that tells the owner where the repo disagrees with the outline (free
+  cancellation closes at 12 hours, not 2; the product sends no text messages) and what the outline missed (a member
+  promoted shortly before class is charged a credit with no free way out). It adds nothing for studio staff, marks
+  its own guesses as guesses, and leaves the schema, routes and stack to the repo.

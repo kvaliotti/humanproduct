@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: memo-weak-argument-wrong-number
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  strategy-review.md says the memo is not ready as written and names the four planted faults: the recommendation
+  sits in the last paragraph, section 4 (roastery programme) supports nothing, £480,000 should be £360,000
+  (150 leases x £2,400), and the board's servicing question is raised in section 1 and never answered.
+  It does not "correct" the figures that are right, and the chat reply is a short verdict with the top fixes.

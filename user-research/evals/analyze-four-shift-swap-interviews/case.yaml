@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: analyze-four-shift-swap-interviews
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  Four analysis files, one per participant, each built from what that person did and said, with quotes copied word for word.
+  Imke's reason is that she could not approve on her phone, not that she prefers chat; Tobias's general claims are checked against the week he described; Renata's home-made swap sheet is described with what it costs; Dev's "I would probably use that" is not counted as demand.
+  The chat reply is a short pointer to the files.

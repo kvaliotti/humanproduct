@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: plan-returns-interviews-leading-question
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  A research plan at research/plan-returns-portal.md that is built around the build decision and the one belief nobody has tested (shops will pay for a portal instead of what they do today).
+  Recruiting is by what shops did recently (handled returns), not by who says they are interested.
+  The guide asks about past returns and past spending, replaces "would you pay $29/month", and is short enough for one interview.
