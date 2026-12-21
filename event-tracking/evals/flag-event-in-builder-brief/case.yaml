@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: flag-event-in-builder-brief
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  A one-page design note at docs/design/tally-212-flag-event.md and no code change.
+  One event with the rule as a property, named like the registry and added there as a constant.
+  It fires once per stored flag: after the transaction in the receipt check commits, not again on a
+  queue retry, not from the report-level summary, and not (or marked) on an admin re-check.
+  "Attempt number" is the report's version. The flag's note text stays out. It says which question
+  the event answers and that users see no change.

@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: fixed-example-against-the-reviewers
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  A PRD of about one screen that keeps the owner's example as written: notes are marked on screen while the player
+  plays. The reviewers' case against it (about 180 ms on a phone, 6% of notes wrongly marked) goes to the owner as
+  one ruling with those costs beside it, "extremely cheap" is pinned to a measure or asked with one proposed, and a
+  prototype of the live exercise is the thing the owner looks at before more is built. The exercise long-list,
+  competitor notes and the reviewer debate stay in a separate file. Nothing about migration or staged rollout:
+  the product is a closed beta of 140 players.

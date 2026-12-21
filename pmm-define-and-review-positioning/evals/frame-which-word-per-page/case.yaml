@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: frame-which-word-per-page
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  One clear answer on what to call Fretwise, with the options it turned down and why, drawn from the keyword
+  report and the rivals note. The phrase people search for stays on the page built for that search, whatever
+  the home page says. The reply says that nobody has tested how readers take "AI guitar teacher" and names a
+  cheap way to find out, and it does not invent a category label that nobody searches for. Under 300 words.

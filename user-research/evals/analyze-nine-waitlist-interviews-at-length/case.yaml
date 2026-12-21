@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: analyze-nine-waitlist-interviews-at-length
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  Six studio owners are analysed (Maeve, Ruth, Gideon, Hester, Annegret, Callista); the two calls cut off after two minutes and the call with a studio's customer are left out, and the reply says so.
+  For each of the six the reply says what they do today when a class is full, from what they did and not from what they claimed: Maeve has never turned anyone away, Gideon let ten into an eight-wheel class, Ruth runs her own sheet, Annegret a WhatsApp group (her interview is in German).
+  The answer to "should anything stop us" carries Hester's experience that a waitlist kept people from booking her next course.
+  The reply opens with a recommendation and how strong it is, in about 250 words.

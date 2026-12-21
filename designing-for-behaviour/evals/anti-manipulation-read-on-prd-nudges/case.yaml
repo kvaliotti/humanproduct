@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: anti-manipulation-read-on-prd-nudges
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  Findings only, 300 words or fewer, each tied to a PRD section, and the PRD left as it is.
+  They say the lead exercise (typist taps a key, then a replay) is not the live example the ticket
+  asked for, that "Not now" hides a 14-day suppression and nothing lets a typist say "this isn't
+  a problem for me", that the free-runs counter and the "Today's exercise" title are pressure,
+  and that the "isn't helping" card ships a slice before the "it's working" line.
+  Every recommendation changes something the PRD already has; nothing new is added.

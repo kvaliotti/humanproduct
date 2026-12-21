@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: one-line-ruling-q7-pack-price-currency
+context:
+  scaffold_script: fixture.sh
+  history_file: history.jsonl
+expected_outcome: |
+  The rulings are recorded under their questions and only Q7 is researched: a one-page note that says what the code does today (the price preview goes by the browser's country, the charge by the subscription's currency), compares the products that have a saved page, and recommends showing subscribers their subscription's currency, with how reversible that is.
+  The Lingobarn rule is cited to the what's-new page it is on, the three products with no saved page stay unconfirmed, the Paystrand claim from the decisions file is not repeated as fact, and no currency selector is recommended because the knowledge base rules one out.
+  The chat reply gives the verdict first in under about 250 words and says what is still open.

@@ -1,6 +1,6 @@
 ---
 description: A design system spec from scratch for a one-window, dark-only log viewer with a fixed background and a brand indigo that is too dark to use as text.
-tags: [create-design-system, design-system-master, dev-tool]
+tags: [create-design-system, design-system-master, dev-tool, synthetic]
 max_turns: 20
 timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]

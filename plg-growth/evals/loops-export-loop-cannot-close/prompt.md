@@ -1,6 +1,6 @@
 ---
 description: CEO wants a viral loop through exported cost sheets and more paid social; exports never reach potential customers, paid loses money, and public recipe pages bring 60% of signups.
-tags: [growth-loops, loops, advice]
+tags: [growth-loops, loops, advice, synthetic]
 max_turns: 20
 timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill]

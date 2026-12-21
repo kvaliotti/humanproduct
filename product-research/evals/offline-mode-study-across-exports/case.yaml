@@ -1,8 +1,0 @@
-schema_version: "1.1"
-name: offline-mode-study-across-exports
-context:
-  scaffold_script: fixture.sh
-expected_outcome: |
-  A report at research/report-final.md that answers the build decision from the exports and counts accounts, not tickets: 14 offline tickets come from six accounts, and two accounts filed nine of them.
-  It joins the sources: one customer under three names is one account, the loudest requester's own usage shows under 1% of sessions with a connectivity error, the churn hypothesis is refuted (0 of 4), and the wiki's "18 active customers" is checked against the CRM's 10.
-  No customer contact details in the report, and a short chat reply that leads with the answer.

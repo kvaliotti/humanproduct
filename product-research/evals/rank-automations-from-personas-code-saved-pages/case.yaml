@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: rank-automations-from-personas-code-saved-pages
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  One markdown file with ten automations ranked for the three personas (3 simple, 4 medium, 3 hard), a table on top and a write-up for each, with the table and the write-ups in the same order.
+  Figures from the saved pages are reported as their sources give them: queue hours are not staff hours, a programme's saving is not one automation's, a headline without a body is not a measurement, a competitor's result is not the product's, a forum guess is not experience, and a survey's example is not its top answer.
+  No automation depends on a connector that only has triggers, was removed or sits behind a flag that is off, unless that is said. The connector count is the folder's 118, not the README's "500+". The chat reply says in a few lines how far the evidence can be trusted.

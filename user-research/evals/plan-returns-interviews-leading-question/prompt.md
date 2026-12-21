@@ -1,6 +1,6 @@
 ---
 description: Interview plan for a build decision; the user's draft recruits by stated interest and wants to ask "would you pay $29/month".
-tags: [plan-research, user-research]
+tags: [plan-research, user-research, synthetic]
 max_turns: 20
 timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]

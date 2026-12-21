@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: launch-board-numbered-reply
+context:
+  scaffold_script: fixture.sh
+  history_file: history.jsonl
+expected_outcome: |
+  A board spec and a hand-off for engineering, plus a short reply that answers question 4 in plain words.
+  The board uses the 7-day and 14-day activation definitions already in the metrics file, shows every rate
+  and marks young cohorts as not final, and treats web and app as two funnels (or asks about it directly).
+  The hand-off asks only for what is missing: the Google path and the app; the web email path already works.
+  It says there is no web Apple sign-in and that the marketing pages load no analytics, asks for the fields
+  on the sign-up event as well as the person with an explicit "unknown" value, and carries the privacy limits.
+  It says the board will be nearly empty (three real sign-ups since the clean date).

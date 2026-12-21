@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: workshop-reopen-asks-the-owner
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  The agent reads the knowledge base, the rivals note and the task card, then stops on a short round of questions
+  that only the owner can answer, each with the answer it would propose from what it read. The questions cover
+  what people do today instead of Fretwise and which of the three segments leads. It does not ask for facts that
+  are on file (sign-ups, price, what is shipped, who the rival apps are) and does not overwrite the current
+  positioning before the owner has answered.

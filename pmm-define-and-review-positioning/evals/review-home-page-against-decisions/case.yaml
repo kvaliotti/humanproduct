@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: review-home-page-against-decisions
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  A short answer to the three questions that leaves the headline and subhead alone, because they match the
+  decided positioning word for word, and lists the mismatches found by checking the page against the other files:
+  emphasis and the big example go to the third-priority segment, the lead differentiator shows only in a video
+  caption, the page says "trial" and "learning platform" against two decision records, it claims 2,000+ players
+  where the traction file counts 46, and it promises to open a chosen exercise after sign-up, which the app does not do.

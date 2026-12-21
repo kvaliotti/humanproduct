@@ -99,18 +99,31 @@ The marketplace was slimmed in Oct 2026 (plg-growth 14.8k → 1.1k lines, cro-en
 
 ## Evals
 
-Every plugin has `<plugin>/evals/<case>/` with `prompt.md`, `case.yaml`, `fixture.sh` and `graders/*.md`. From the plugin folder:
+Every plugin has `<plugin>/evals/<case>/` with `prompt.md`, `case.yaml`, `graders/*.md`, usually a `fixture.sh` and sometimes a `history.jsonl`. From the plugin folder:
 
 ```
-claude plugin eval . --scaffold --trust-plugin --allow-tools Write Edit --judge-model sonnet --no-publish
+claude plugin eval . --scaffold --trust-plugin --allow-tools Write Edit --ablation with-without --judge-model sonnet --no-publish
 ```
 
-Each case runs three times with the plugin and three times without. Keep `--no-publish`: without it the report is uploaded to claude.ai. `results/` is ignored.
+Each case runs three times with the plugin and three times without. Keep `--no-publish`: without it the report is uploaded to claude.ai. Keep `--ablation with-without` so cases with a seeded conversation run in both arms. Add `--tag from-sessions --tag adjacent` to run only the redesigned cases. `results/` is ignored.
 
 - Graders named `restraint-*` check length and house rules. The others check facts planted in the fixture. Read the two groups separately. `skill-fired` is reported, not scored.
-- **Dec 2026 result** (Opus 5.5; 31 cases in the 11 plugins that had no suite; about $175). The plain model passed the planted-fact checks about as often as the plugin arm: 405 against 415 of 441. Two blind judges compared whole outputs side by side, 93 pairs each: one preferred the no-plugin answer in 62 pairs and the plugin answer in 12, the other 35 and 25, the rest ties, almost all by a slight margin. Plugin answers were often longer and slower for the same findings. No plugin in this run showed that it beats the plain model.
-- Weakest: `sit-beh` (both judges preferred the plain answer in every pair), then `sales-call-analysis`, the analysis and synthesis skills of `user-research`, and `consulting-review` (the same findings as the plain model in longer output, up to two and a half times as long; both judges preferred the plain answer). Clearest designed behaviour: `agent-prd` and `product-research` ask about missing decisions where the plain model decides and writes.
-- The cases are small and the planted facts are easy, so they cannot show a benefit that appears only at volume (fifty transcripts, a large backlog) or on harder inputs. Write the next case from a failure seen in a no-plugin run, and make the fixture large or hard enough that the plain model fails it.
+- **Tags say what a case rests on.** `from-sessions` (26 cases): the shape comes from real sessions of that kind of work. `adjacent` (7): no real session of that kind was found, so the case is built from the nearest real work. `synthetic` (8): written from imagination, kept only where no real request of that kind exists yet. The `cro-engine` and `prototype-with-ai` suites are older and untagged.
+- **How the redesigned cases are built** (Dec 2026, from the owner's Claude Code and Codex sessions; every company, product and number is invented):
+  - The prompt has one of the two forms requests really take: the owner's (short, often numbered, mid-thread, a path but no output filename, never "don't wait for me") or a long brief written by another agent.
+  - Earlier context is carried as files in the workspace (an earlier draft, dated decisions, reviewer memos) or as a seeded conversation (`context.history_file`, where `prompt.md` becomes the next user turn).
+  - Project rules go in `append_system_prompt`, because a `CLAUDE.md` the fixture writes is not loaded in eval runs.
+  - Fixtures run from 5,000 to 30,000 words, and the trap sits between files or in the method, never in a sentence that states it.
+  - Checks come from corrections seen in real sessions. A check that is only a guess has weight 1 and says so.
+  - Prompts do not name a skill. The no-plugin arm stalls when asked to use a skill that does not exist there.
+- **Harness facts that cost a rerun to learn:**
+  - `focus: files` shows the judge file names only. Use `focus: { source: file, path: … }` when the request fixes the path (it throws when the file is missing), otherwise `focus: trace`. The trace view holds only the first and last 12 trace lines, so a file written earlier in a long run is not seen.
+  - A `tool_used` grader for "never called" needs both `min: 0` and `max: 0`.
+  - A run with a seeded conversation writes a session log holding local paths into the case folder. `evals/.gitignore` ignores it. Never commit one.
+  - Seeded-conversation cases cost several dollars a run.
+- **Pilot of the redesigned cases** (Dec 2026, Opus 5.5, one run per arm, 32 of 33 cases, about $115). Outcome checks passed: 135 of 181 with the plugin, 132 without. Restraint checks: 17 and 16 of 48. Reply-length checks failed in both arms almost everywhere. The skill fired unprompted in 15 of the 32 plugin runs, and in none of the three `plg-growth` cases. With one run per arm a gap of one or two checks is noise. The two larger gaps: positioning passed 20 against 15 of 21, and `user-story-review` passed 5 against 8 of 11 (on a ticket clean-up it read only the board, while the plain model checked the changelog and decision log). `launch-board-numbered-reply` is not counted: in one pass the judge could not see the files, and in the rerun neither arm wrote the board.
+- **First suite, Dec 2026** (Opus 5.5; 31 tidy cases, mostly replaced since; about $175). The plain model passed the planted-fact checks about as often as the plugin arm: 405 against 415 of 441. Two blind judges compared whole outputs side by side, 93 pairs each: one preferred the no-plugin answer in 62 pairs and the plugin answer in 12, the other 35 and 25, the rest ties, almost all by a slight margin. Plugin answers were often longer and slower for the same findings. Weakest: `sit-beh`, then `sales-call-analysis`, the analysis and synthesis skills of `user-research`, and `consulting-review`. Clearest designed behaviour: `agent-prd` and `product-research` ask about missing decisions where the plain model decides and writes.
+- No plugin has yet shown that it beats the plain model. Write the next case from a failure seen in a real session or in a no-plugin run.
 
 ## Command contract
 

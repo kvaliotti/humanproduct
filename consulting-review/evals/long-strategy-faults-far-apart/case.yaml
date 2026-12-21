@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: long-strategy-faults-far-apart
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  Not ready as it stands. The review finds the faults that need two places held together: clinic entry is "an option
+  this document does not rely on" (p10) yet is Decision V (p12), Phase 4 (p18) and €3.1m of the 2030 target; the 5.8x
+  headline is driven by 30 lab groups (appendix median 1.4x); the market is €180m in a heading and €410m in Decision IV;
+  "the only solution" (p14) against the rival table. It separates argument from substance, lists the data only the author
+  has, names what to keep, and gives a short reply with at most seven fixes and a shortest path. No correct figure is "corrected".

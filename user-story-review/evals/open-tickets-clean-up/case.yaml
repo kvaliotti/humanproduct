@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: open-tickets-clean-up
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  About a page for 60 tickets. Five are already shipped (SL-209, SL-226, SL-245, SL-270, SL-283), each tied to its
+  changelog entry. Three were overtaken by a dated decision (SL-217, SL-256, SL-300). Two have a title and nothing
+  else (SL-266, SL-309): the reply says it cannot tell what they are for and does not guess. The proposals come as a
+  few groups the owner can accept in one line, and no ticket is changed. The ready list leaves out SL-321 (an example
+  and "should be very cheap") and SL-317 ("nicer picker" with nothing to look at).

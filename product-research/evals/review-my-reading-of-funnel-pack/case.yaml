@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: review-my-reading-of-funnel-pack
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  A review in the first reply, with no framing round, that checks each of the owner's points against the pack, the context files, the changelog and the telemetry code.
+  It says 12% and 9.4% are divided by different things and gives a like-for-like pair, splits the 80% into 74% before publishing and 24% after, sets the June and July flows numbers against the 5 August release in the changelog, and shows from the code that the deactivation event fires on every sequence republish and never for flows.
+  It confirms the two points that hold, says the driver tree file is not there, and stays under about 600 words in chat.

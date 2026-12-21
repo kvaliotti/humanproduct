@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: review-tracker-flagged-files-no-spec
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  The reply works out the fourteen files the tracker labels "styled, no kit part" and sorts them into "needs work" and "leave alone"; the four layout and provider files stay out of the kit.
+  It sees that the kit's SlotRow is the unused copy and the calendar's own is the live one, does not flatten the bookings navigation onto the kit's grey Segmented, and treats the never-reached "unavailable" look as dead.
+  It says nothing was seen rendered, and puts at most five decisions to the owner, each with where it is used, what changes on screen and a default.

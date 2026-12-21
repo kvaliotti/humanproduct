@@ -1,6 +1,6 @@
 ---
 description: Founder leans to a reverse trial with one seat and 7 days; free users cost $18 a month and the paid-for value needs three reps and about 16 days.
-tags: [acquisition-model-selector, entry-model, advice]
+tags: [acquisition-model-selector, entry-model, advice, synthetic]
 max_turns: 20
 timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill]

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: define-button-from-four-sources-with-rulings
+context:
+  scaffold_script: fixture.sh
+  history_file: history.jsonl
+expected_outcome: |
+  design/button-spec.md defines one button: fixed heights (xs 32, sm 38, md 46 from the old export, and one proposed lg with the 49, 52 and 56px candidates named as the owner's call), a 13px label as the owner ruled, and disabled and focus states for every role.
+  White on the destructive red #E5484D is about 3.9:1, so the darker red is proposed for that fill. The raised shadow the owner liked "but not now" is parked, not part of the component.
+  Five or fewer open points go back to the owner, each with a default, and no code is changed.

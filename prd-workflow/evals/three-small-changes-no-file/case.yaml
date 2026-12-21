@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: three-small-changes-no-file
+context:
+  scaffold_script: fixture.sh
+  history_file: history.jsonl
+expected_outcome: |
+  One short reply holding the builder's brief, with no PRD or spec file and no code changed. It tells the owner that
+  dropping "See locker map" from the card removes the only link to the map on the web (a link component in the
+  dashboard folder is rendered nowhere) and asks keep or remove; that the phone app shows the same three actions,
+  with a default for whether it changes too; and the edge cases the card's code already handles (no locker label
+  yet, a long label, Collect disabled with its hint line, no Change locker for oversize parcels, no card for
+  cancelled deliveries). At most five things to answer, each in a word.

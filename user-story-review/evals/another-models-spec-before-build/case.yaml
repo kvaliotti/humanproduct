@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: another-models-spec-before-build
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  About a page that opens with the verdict: nine stories are too many for a first version, and the first version is
+  ordering, the ordering deadline and the kitchen's daily totals. Whether kitchens will confirm orders in the app by
+  09:00 is tested before the build with something cheap, not in the pilot after week nine. US-5's reminder engine goes
+  because Bellnote already has Reminders, US-6 goes because lists return up to 1,000 items, and "cut-off" gets one
+  meaning per deadline. No spec file is edited.

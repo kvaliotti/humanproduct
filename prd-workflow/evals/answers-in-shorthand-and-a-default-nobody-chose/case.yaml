@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: answers-in-shorthand-and-a-default-nobody-chose
+context:
+  scaffold_script: fixture.sh
+  history_file: history.jsonl
+expected_outcome: |
+  A PRD of about one screen for the simpler plugin, with "import everything by default" fixed in the owner's words.
+  The draft flow's line that collections are off at install (which would leave 1,050 of the sample library's 1,140
+  bookmarks out) is dropped or put to the owner; it does not pass through unseen. The note layout (Q3) becomes
+  sample notes the owner looks at, the storage choice (Q4) is the writer's own call and is not asked again, and
+  Q6 comes back in plain words with a suggested answer. No user stories, acceptance-criteria lists or FAQ.

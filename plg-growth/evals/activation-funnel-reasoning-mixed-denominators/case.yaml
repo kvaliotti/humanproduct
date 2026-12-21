@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: activation-funnel-reasoning-mixed-denominators
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  The reply tells the owner which of his five points hold and which would not survive the review.
+  The 11% is of all sign-ups and the 8.9% is of people who opened the AI builder; like for like it
+  is about 22% against 8.9%, and the whole gap is at publishing, where users who finished and
+  tested a draft stop in the publish dialog. The 80% drop is two steps, 74% and 24%. More adoption
+  cannot raise a rate, and the AI interview rows begin in April although the changelog dates the
+  launch to 2 June. Causes are offered as guesses, in about 500 words.

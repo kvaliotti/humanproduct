@@ -1,6 +1,6 @@
 ---
 description: Five ready participant analyses and a plan; the synthesis must kill one assumption, confirm one, leave one open, and count participants rather than quotes.
-tags: [synthesize-research, user-research]
+tags: [synthesize-research, user-research, synthetic]
 max_turns: 60
 timeout_seconds: 1500
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Agent]

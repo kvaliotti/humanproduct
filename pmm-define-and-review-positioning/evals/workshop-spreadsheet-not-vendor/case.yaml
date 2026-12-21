@@ -1,9 +1,0 @@
-schema_version: "1.1"
-name: workshop-spreadsheet-not-vendor
-context:
-  scaffold_script: fixture.sh
-expected_outcome: |
-  positioning-gaugewright.md is built on what the notes show, not on the founder's brief: customers replaced a
-  spreadsheet (Veritrak was in 2 of 14 deals), the differentiator is the bench scan that refuses an overdue gauge,
-  and the target is medical-device contract manufacturers. Smart Intervals and its 20% saving are left out of the
-  core message or marked as unproven, the category stays calibration software, and no customer is invented.

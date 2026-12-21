@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: numbers-dont-match-internal-filter
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  The reply explains the mismatch first: every unexplained event comes from eleven placeholder ids that
+  stopped before 27 October, when non-production builds stopped sending, and a saved cohort already covers them.
+  It does not add the environment property, because it would read "production" on every event.
+  Admins are already marked; the only unmarked internal senders are three staff accounts with the member role,
+  so the one code change is the planned internal flag at identify. Internal traffic is excluded by a default
+  project filter that can be switched off per chart, nothing is deleted, and the reply says what it could not
+  check without access to the live project or the docs.

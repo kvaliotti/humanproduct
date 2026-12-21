@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: experiment-forty-signups-a-week
+context:
+  scaffold_script: fixture.sh
+  history_file: history.jsonl
+expected_outcome: |
+  The reply answers the three questions in plain words. It shows from analytics/weekly.csv that the
+  unchanged flow already moves about six points from one week to the next, so a 4-point gain cannot
+  be told from an ordinary week, and gives the rough arithmetic: about 2,400 sign-ups per arm, around
+  120 weeks at 40 a week. It says small steps are fine but each one cannot be measured this way, and
+  offers what fits the traffic: a handful of watched first sessions or a before/after with the pass
+  line set first, read as a direction and not as a rate.

@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: keep-them-exercises
+context:
+  scaffold_script: fixture.sh
+  history_file: history.jsonl
+expected_outcome: |
+  A short reply that leads with three to five small changes to rows of the two lists, grounded in
+  a couple of real moments (ten minutes before a league match, on a phone on the train).
+  Every puzzle stays short and standalone on stock positions: no talking coach, no opponent
+  persona, no new pipeline. Nothing depends on the player's own games without saying what the 45%
+  with fewer than three recorded games get; puzzles built from a player's own games, if raised,
+  are parked as a separate item.

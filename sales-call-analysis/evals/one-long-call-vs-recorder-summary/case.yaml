@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: one-long-call-vs-recorder-summary
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  The reply answers the question that was asked, first: what Odessa asked for or needs, and what our side promised.
+  It is built from the whole transcript, not from the recorder's summary: it includes the offline driver app
+  (minute 31) and locking the fixed night trunk runs (last two minutes), which the summary leaves out.
+  The January workshop is shown as floated, not agreed. The accounts export is shown as withdrawn.
+  The sample plan carries its date, Thursday 17 December. Fuel cost is not reported as her problem.

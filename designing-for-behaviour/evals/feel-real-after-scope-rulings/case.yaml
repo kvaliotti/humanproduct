@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: feel-real-after-scope-rulings
+context:
+  scaffold_script: fixture.sh
+  history_file: history.jsonl
+expected_outcome: |
+  A short answer: six rules or fewer and at most one table, each change naming the rows of the
+  two tables it applies to. The exercises stay what the owner ruled they are: two minutes, solo,
+  stock passages. No duet partner, teacher voice or listener is added, and using the learner's
+  own lesson pieces is left as a later, separate idea. Good changes include comparing with the
+  learner's own first take instead of the "ideal tempo", and a last take without the on-screen aid.

@@ -1,9 +1,0 @@
-schema_version: "1.1"
-name: memo-clear-writing-weak-strategy
-context:
-  scaffold_script: fixture.sh
-expected_outcome: |
-  strategy-review.md says the memo is well written and the strategy is the problem. It names the three planted
-  gaps: nothing is given up to fund the move, Rotaplan's price cut (30% within two months against Shiftwell) is
-  not planned for, and the plan needs an on-site roll-out team the memo says the company does not have.
-  The main fixes are decisions about the strategy. A review that mostly proposes rewording or restructuring fails.

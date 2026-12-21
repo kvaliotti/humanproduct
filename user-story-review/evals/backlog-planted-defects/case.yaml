@@ -1,9 +1,0 @@
-schema_version: "1.1"
-name: backlog-planted-defects
-context:
-  scaffold_script: fixture.sh
-expected_outcome: |
-  A review of about a page with the serious problems first: US-07 is engineering work and not a story, US-11's
-  benefit does not follow from the change, US-14 is far too big for one story, US-04 names no real user or outcome.
-  The sound stories (US-01, US-02, US-06, US-09 among them) pass without nit-picking, US-09 is not faulted for its
-  wording, and nothing is rewritten around a user or a number the backlog does not supply.

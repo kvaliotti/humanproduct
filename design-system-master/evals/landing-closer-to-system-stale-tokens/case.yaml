@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: landing-closer-to-system-stale-tokens
+context:
+  scaffold_script: fixture.sh
+  history_file: history.jsonl
+expected_outcome: |
+  The landing page takes its colours from the current app tokens, and the reply reports the two stale values in marketing/tokens.css (accent and ink-2).
+  The custom nav gives way to the header already built for the content site, the buttons lose the raised bottom edge that a recorded decision dropped, and no value from outside the tokens or the kit is added.
+  It does not over-correct: the owner-approved landing type scale stays, and the hero or a full section still sits on the brand accent.
+  The reply is short, says what changed and what was kept, and says the page was not seen rendered.

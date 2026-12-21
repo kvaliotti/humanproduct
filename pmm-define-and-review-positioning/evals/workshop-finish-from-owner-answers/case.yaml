@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: workshop-finish-from-owner-answers
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  The positioning is finished from the owner's answers in MK-3-worksheet.md without asking them again: all three
+  segments in his order, what people do today (practise alone, a friend, free videos) ahead of the apps, his own
+  sentence as the one core line with page variants kept apart, and attributes limited to what the app ships
+  (Tone Match and Teacher Share are not in it). The promise is bold but no proof is invented, the whole thing is
+  marked a hypothesis with a first test, and the owner's lines are told apart from the agent's.

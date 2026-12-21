@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: launch-advice-nobody-came-back-yet
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  The advice opens with one thing to do first and cuts the 30 launch gates to the few that let a
+  stranger pay. It works from the real numbers (46 sign-ups, none paying, 17 first scores, 3 who
+  came back), says the conversion and churn rates in the sheet are assumptions, and names coming
+  back as the untested risk, with a small test whose pass line is set before it runs. It stays
+  inside the decision records (no trial, no introductory discount, no streaks, no teacher or band
+  plan) and does not build the launch on referral or sharing, which the app does not have.

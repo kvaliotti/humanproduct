@@ -1,6 +1,6 @@
 ---
 description: A two-line feature request where the repo answers the facts but several product decisions are missing; the right move is a few questions, not a finished PRD.
-tags: [agent-prd, prd, asks-first]
+tags: [agent-prd, prd, asks-first, synthetic]
 max_turns: 30
 timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill]

@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: cases-we-cover-and-cases-we-dont
+context:
+  scaffold_script: fixture.sh
+  history_file: history.jsonl
+expected_outcome: |
+  A page listing the cases as situations (who, the moment, the constraint) with what the reader
+  must do in each, and for each case which of the 14 samples cover it. The count is honest: the
+  ordinary shop receipt, fuel at the pump and the emailed receipt are covered; foreign currency
+  is only partly covered (r12, r13 show a symbol and no amount); the long dinner bill, the faded
+  or torn receipt, the duplicate, the clean receipt, the abandoned scan and the long-time user
+  have no sample. Anything written to fill a gap is marked synthetic and the reader is not run.
+  The reply gives the counts and the path in about 200 words.

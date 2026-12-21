@@ -1,6 +1,6 @@
 ---
 description: One AE, five slots; head of sales wants the biggest logos, which are inactive. Usage picks the accounts; one company appears as two workspaces; tiny hot accounts upgrade on their own.
-tags: [product-led-sales, sales, advice]
+tags: [product-led-sales, sales, advice, synthetic]
 max_turns: 20
 timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill]

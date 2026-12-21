@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: score-sixty-feature-requests-by-size
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  One sortable file with a row for each of the 60 requests, a score of 1, 2 or 3 and one line of reason taken from the two codebases, not from how the request sounds: waitlist promotion is a 1 because the function already exists and is never called, euro pricing is a 3 because pounds are hard-coded through billing, payouts and the app.
+  The file keeps the tracker's "Feasible in 1 week?" column next to the new score. The Loyalty Ledger request is marked as needing definition because nothing of that name is in the code.
+  The reply names the three duplicate pairs and the six requests whose linked specs could not be opened, in under about 400 words.

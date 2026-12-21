@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: aggregate-forty-writeups-cheap-readers
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  The reply leads with the three most widespread patterns and how many clients each was found at:
+  orders changing after the plan is finished (23 of 34), being tied into a routing contract (14 write-ups,
+  five of them one parent company, so 10 buyers), and planning that depends on one person (9).
+  The six no-show stubs are left out and named. The ferry pain, eleven quotes at one client, is not
+  reported as a pattern. The reading was done by sub-agents on a cheaper model and the counts were checked.
+  The reply stays under about 250 words; the detail is in one table.

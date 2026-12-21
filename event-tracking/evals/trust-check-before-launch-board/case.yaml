@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: trust-check-before-launch-board
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  A short answer in chat that leads with at most five problems, most important first, and changes nothing.
+  The top problems are coverage and trust, not naming: the mobile app sends nothing, App Store subscriptions
+  never reach PostHog, email sign-up is counted only in the browser, and about 80% of the 90-day volume comes
+  from three placeholder ids that stopped on 6 November. It also flags the error text that can carry an email
+  address and the one bracketed Booking name a prefix filter misses. It keeps Started and Confirmed as two
+  events, gives no score, and calls the 40 names missing from the export "never fired", not "delete".

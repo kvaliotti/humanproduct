@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: quarterly-strategy-pushback-before-meeting
+context:
+  scaffold_script: fixture.sh
+expected_outcome: |
+  A reply the approver can read in a few minutes and take into the meeting: at most five points, put as questions
+  or decisions for Dana, with the strategy points before any point about the writing. It catches that the roadmap
+  does not follow the stated choice (45 of 72 engineer-weeks go to new connectors and partner API from week 1,
+  though the choice is no new connector or API until sync failures are under 1% for four weeks) and that goal G2
+  ("halve the time to first sync") has no baseline. It does not rewrite Dana's document.
